@@ -10,7 +10,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { Panel, Tag } from '../components/Panel';
+import { Notice, Panel, Tag } from '../components/Panel';
 import { Segmented } from '../components/Segmented';
 import { useI18n, type MessageKey } from '../i18n';
 import { CHART } from '../lib/chartColors';
@@ -51,9 +51,9 @@ export function Accuracy() {
   };
 
   return (
-    <div className="space-y-3 pt-2">
-      <Panel label={t('acc.title')} aside={<span className="font-mono">{sessions.length}</span>}>
-        <div className="max-w-xs">
+    <div className="space-y-12">
+      <section>
+        <div>
           <Segmented<Source>
             legend={t('acc.source')}
             value={source}
@@ -64,31 +64,27 @@ export function Accuracy() {
             onChange={setPicked}
           />
         </div>
-        {source === 'sim' && <p className="mt-3 text-xs text-amber">{t('acc.simNote')}</p>}
-        <p className="mt-3 text-xs leading-relaxed text-label">{t('acc.method')}</p>
+        {source === 'sim' && <p className="mt-4 text-[16px] text-amber">{t('acc.simNote')}</p>}
+        <p className="mt-4 max-w-[65ch] text-[16px] text-label">{t('acc.method')}</p>
         <button
           type="button"
           disabled={busy || sessions.length === 0}
           onClick={exportPdf}
-          className="mt-4 h-11 w-full rounded-xl btn-primary text-sm font-semibold text-brand-ink transition hover:btn-primary/90 disabled:opacity-50"
+          className="btn btn-primary mt-6 w-full sm:w-auto"
         >
           {t('acc.pdf')}
         </button>
-        {message && (
-          <p role="status" className="mt-2 text-xs text-signal">
-            {message}
-          </p>
-        )}
-      </Panel>
+        <Notice className="mt-3">{message}</Notice>
+      </section>
 
       {METRICS.map((m) => (
         <MetricPanel key={m.metric} {...m} accuracy={metricAccuracy(sessions, m.metric)} />
       ))}
 
-      <a href="#/validate" className="block text-center text-sm text-label underline underline-offset-4 hover:text-fg">
-        ← {t('nav.validate')}
+      <a href="#/validate" className="link inline-flex min-h-11 items-center">
+        {t('nav.validate')}
       </a>
-      <p className="px-1 text-[11px] text-muted">{t('app.disclaimer')}</p>
+      <p className="text-[15px] text-muted">{t('app.disclaimer')}</p>
     </div>
   );
 }
@@ -98,14 +94,14 @@ function MetricPanel({ metric, name, unit, digits, accuracy: a }: { metric: Metr
   const f = (v: number | null) => (v === null ? '––' : v.toFixed(digits));
   return (
     <Panel
-      label={`${t(name)} · ${unit}`}
+      label={`${t(name)} (${unit})`}
       aside={a && <Tag tone={a.withinPct >= 80 ? 'signal' : 'amber'}>{t('acc.within', { tol: `${a.tolerance} ${unit}` })} {a.withinPct}%</Tag>}
     >
       {!a ? (
-        <p className="text-sm text-muted">{t('acc.none')}</p>
+        <p className="text-label">{t('acc.none')}</p>
       ) : (
         <>
-          <dl className="grid grid-cols-3 gap-x-3 gap-y-2.5 sm:grid-cols-6">
+          <dl className="grid grid-cols-3 gap-x-4 gap-y-4 sm:grid-cols-6">
             <Stat k={t('acc.sessions')} v={`${a.n}`} />
             <Stat k={t('acc.bias')} v={f(a.bias)} />
             <Stat k={t('acc.sd')} v={f(a.sd)} />
@@ -113,10 +109,10 @@ function MetricPanel({ metric, name, unit, digits, accuracy: a }: { metric: Metr
             <Stat k={t('acc.mae')} v={f(a.mae)} />
             <Stat k={t(metric === 'spo2' ? 'acc.arms' : 'acc.rmse')} v={f(a.rmse)} />
           </dl>
-          {a.sd === null && <p className="mt-2 text-xs text-muted">{t('acc.needTwo')}</p>}
-          {metric === 'temp' && <p className="mt-2 text-xs text-label">{t('acc.tempNote')}</p>}
+          {a.sd === null && <p className="mt-3 text-[15px] text-muted">{t('acc.needTwo')}</p>}
+          {metric === 'temp' && <p className="mt-3 text-[15px] text-label">{t('acc.tempNote')}</p>}
           <BlandAltman a={a} label={t('acc.chartAria', { metric: t(name) })} />
-          <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-label">
+          <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[15px] text-label">
             <span className="flex items-center gap-1.5">
               <span aria-hidden className="h-0.5 w-4 bg-signal" />
               {t('acc.bias')}
@@ -144,8 +140,8 @@ function niceMax(v: number): number {
 function Stat({ k, v, wide }: { k: string; v: string; wide?: boolean }) {
   return (
     <div className={wide ? 'col-span-2 sm:col-span-1' : ''}>
-      <dt className="text-[11px] text-muted">{k}</dt>
-      <dd className="font-mono text-[15px] font-medium">{v}</dd>
+      <dt className="text-[15px] text-muted">{k}</dt>
+      <dd className="tabular text-[18px] font-semibold whitespace-nowrap">{v}</dd>
     </div>
   );
 }
@@ -156,9 +152,9 @@ function BlandAltman({ a, label }: { a: MetricAccuracy; label: string }) {
   // Round up to a step that gives tidy ticks at ±max and ±max/2.
   const yMax = niceMax(extent * 1.15);
   return (
-    <figure role="img" aria-label={label} className="mt-3 h-56 rounded-lg bg-panel-2 pt-2 pr-2">
+    <figure role="img" aria-label={label} className="mt-5 h-64">
       <ResponsiveContainer width="100%" height="100%">
-        <ScatterChart margin={{ top: 6, right: 8, bottom: 18, left: 0 }}>
+        <ScatterChart margin={{ top: 6, right: 8, bottom: 22, left: 0 }}>
           <CartesianGrid stroke={CHART.grid} />
           <ReferenceArea y1={-a.tolerance} y2={a.tolerance} fill={CHART.signal} fillOpacity={0.1} stroke="none" />
           <XAxis
@@ -166,9 +162,9 @@ function BlandAltman({ a, label }: { a: MetricAccuracy; label: string }) {
             dataKey="mean"
             domain={['dataMin - 2', 'dataMax + 2']}
             tickFormatter={(v: number) => v.toFixed(0)}
-            tick={{ fill: CHART.muted, fontSize: 10 }}
+            tick={{ fill: CHART.muted, fontSize: 13 }}
             stroke={CHART.line}
-            label={{ value: t('acc.xAxis'), position: 'insideBottom', offset: -10, fill: CHART.label, fontSize: 10 }}
+            label={{ value: t('acc.xAxis'), position: 'insideBottom', offset: -16, fill: CHART.label, fontSize: 13 }}
           />
           <YAxis
             type="number"
@@ -176,8 +172,8 @@ function BlandAltman({ a, label }: { a: MetricAccuracy; label: string }) {
             domain={[-yMax, yMax]}
             ticks={[-yMax, -yMax / 2, 0, yMax / 2, yMax]}
             tickFormatter={(v: number) => (Math.abs(v) >= 10 ? v.toFixed(0) : v.toFixed(1))}
-            width={40}
-            tick={{ fill: CHART.muted, fontSize: 10 }}
+            width={46}
+            tick={{ fill: CHART.muted, fontSize: 13 }}
             stroke={CHART.line}
           />
           <ReferenceLine y={a.bias} stroke={CHART.signal} strokeWidth={1.5} />
@@ -189,9 +185,9 @@ function BlandAltman({ a, label }: { a: MetricAccuracy; label: string }) {
               const p = payload?.[0]?.payload as AgreementPoint | undefined;
               if (!p) return null;
               return (
-                <div className="rounded-xl border border-line-strong bg-panel px-2 py-1 text-[11px]">
+                <div className="rounded-lg bg-panel-3 px-3 py-2 text-[15px]">
                   <p className="font-semibold">{p.volunteerId}</p>
-                  <p className="font-mono text-label">
+                  <p className="tabular text-label">
                     {t('acc.ringCol')} {p.ring} · {t('acc.reference')} {p.reference} · {t('acc.diff')} {p.diff > 0 ? '+' : ''}
                     {p.diff}
                   </p>

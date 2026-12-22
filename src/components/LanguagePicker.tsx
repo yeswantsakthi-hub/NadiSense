@@ -1,42 +1,39 @@
-import { useId } from 'react';
-import { LANGUAGES, useI18n, useI18nStore } from '../i18n';
+import { LANGUAGES, useI18n, useI18nStore, type Lang } from '../i18n';
+import { Segmented } from './Segmented';
 
-/** Grid of the eight languages, each written in its own script. Real radios, so arrow keys work. */
-export function LanguagePicker({ compact = false }: { compact?: boolean }) {
+/** The eight languages, each written in its own script. */
+export function LanguagePicker() {
   const { t } = useI18n();
   const lang = useI18nStore((s) => s.lang);
   const setLang = useI18nStore((s) => s.setLang);
-  const name = useId();
-
   return (
-    <fieldset>
-      <legend className={compact ? 'sr-only' : 'label mb-2'}>{t('lang.label')}</legend>
-      <div className={`grid gap-1.5 ${compact ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-4'}`}>
-        {LANGUAGES.map((l) => {
-          const selected = l.code === lang;
-          return (
-            <label
-              key={l.code}
-              lang={l.code}
-              title={l.english}
-              className={`flex min-h-10 cursor-pointer items-center justify-center rounded-xl border px-1 text-center text-[13px] font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-select ${
-                selected ? 'border-brand/60 bg-brand/12 text-fg' : 'border-line text-muted hover:border-line-strong hover:text-fg'
-              }`}
-            >
-              <input
-                type="radio"
-                name={name}
-                value={l.code}
-                checked={selected}
-                onChange={() => setLang(l.code)}
-                aria-label={`${l.name} (${l.english})`}
-                className="sr-only"
-              />
-              {l.name}
-            </label>
-          );
-        })}
-      </div>
-    </fieldset>
+    <Segmented<Lang>
+      legend={t('lang.label')}
+      hideLegend
+      value={lang}
+      options={LANGUAGES.map((l) => ({ value: l.code, label: l.name, lang: l.code, title: l.english }))}
+      onChange={setLang}
+    />
+  );
+}
+
+/** Compact version for the top of sign-in, pairing and shared pages: the phone's own list. */
+export function LanguageSelect() {
+  const { t } = useI18n();
+  const lang = useI18nStore((s) => s.lang);
+  const setLang = useI18nStore((s) => s.setLang);
+  return (
+    <select
+      aria-label={t('lang.label')}
+      value={lang}
+      onChange={(e) => setLang(e.target.value as Lang)}
+      className="h-11 cursor-pointer rounded-full bg-panel-2 px-4 text-[15px] font-medium text-fg hover:bg-panel-3"
+    >
+      {LANGUAGES.map((l) => (
+        <option key={l.code} value={l.code} lang={l.code}>
+          {l.name}
+        </option>
+      ))}
+    </select>
   );
 }

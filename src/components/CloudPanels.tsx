@@ -5,19 +5,11 @@ import { useCloudStore } from '../cloud/cloudStore';
 import { validateProfile, type Profile, type Sex } from '../cloud/model';
 import { useI18n, type MessageKey } from '../i18n';
 import { Field, Toggle } from './Field';
-import { Panel, Tag } from './Panel';
+import { Notice, Panel, Tag } from './Panel';
 import { Segmented } from './Segmented';
 
 function Status({ message, tone = 'ok' }: { message: string | null; tone?: 'ok' | 'error' }) {
-  if (!message) return null;
-  return (
-    <p
-      role={tone === 'error' ? 'alert' : 'status'}
-      className={`border-l-2 pl-3 text-sm ${tone === 'error' ? 'border-alert text-alert' : 'border-signal text-fg'}`}
-    >
-      {message}
-    </p>
-  );
+  return <Notice tone={tone}>{message}</Notice>;
 }
 
 /** Explicit, per-type choice of what leaves the phone. */
@@ -46,8 +38,8 @@ export function ConsentPanel({ firstTime = false }: { firstTime?: boolean }) {
   const onOff = (on: boolean) => <Tag tone={on ? 'signal' : 'muted'}>{on ? t('cloud.on') : t('cloud.off')}</Tag>;
 
   return (
-    <Panel label={t('cloud.title')} className={firstTime ? 'border-signal/50' : ''}>
-      <p className="text-sm text-muted">{t('cloud.intro')}</p>
+    <Panel label={t('cloud.title')}>
+      <p className="text-label">{t('cloud.intro')}</p>
       <div className="mt-2 divide-y divide-line">
         <Toggle
           checked={summaries}
@@ -62,7 +54,7 @@ export function ConsentPanel({ firstTime = false }: { firstTime?: boolean }) {
           type="button"
           disabled={busy}
           onClick={() => save({ summaries, raw: false })}
-          className="h-10 flex-1 rounded-xl btn-primary px-3 text-sm font-semibold text-brand-ink hover:btn-primary/85 disabled:opacity-60"
+          className="btn btn-primary btn-small"
         >
           {t('cloud.save')}
         </button>
@@ -71,7 +63,7 @@ export function ConsentPanel({ firstTime = false }: { firstTime?: boolean }) {
             type="button"
             disabled={busy}
             onClick={() => save({ summaries: false, raw: false })}
-            className="h-10 rounded-xl border border-line-strong px-4 text-sm font-semibold hover:border-fg/60 disabled:opacity-60"
+            className="btn btn-quiet btn-small"
           >
             {t('cloud.notNow')}
           </button>
@@ -151,17 +143,17 @@ export function ProfilePanel() {
         <Tag tone="label">{t('v2.tag')}</Tag>
       </div>
       {profile.cuff && (
-        <p className="mt-1 font-mono text-xs text-fg">
+        <p className="mt-1 text-[16px]">
           {t('profile.cuffLast', { sys: profile.cuff.sys, dia: profile.cuff.dia, date: date(profile.cuff.at) })}
         </p>
       )}
-      <p className="mt-1 text-xs text-label">{t('v2.bpWhy')}</p>
+      <p className="mt-1 text-[15px] text-muted">{t('v2.bpWhy')}</p>
 
       <button
         type="button"
         disabled={busy}
         onClick={save}
-        className="mt-4 h-10 w-full rounded-xl btn-primary text-sm font-semibold text-brand-ink hover:btn-primary/85 disabled:opacity-60"
+        className="btn btn-primary btn-small mt-5"
       >
         {t('profile.save')}
       </button>
@@ -203,18 +195,18 @@ export function DataPanel() {
       URL.revokeObjectURL(url);
     });
 
-  const button = 'h-11 w-full rounded-xl border text-sm font-semibold transition disabled:opacity-60';
+  const button = 'btn btn-quiet btn-small';
   return (
     <Panel label={t('cloud.dataTitle')}>
-      <div className="space-y-2">
-        <button type="button" disabled={busy} onClick={download} className={`${button} border-line-strong hover:border-fg/60`}>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" disabled={busy} onClick={download} className={button}>
           {t('cloud.export')}
         </button>
         <button
           type="button"
           disabled={busy}
           onClick={() => window.confirm(t('cloud.confirmDeleteData')) && run(deleteCloudData, 'cloud.deleted')}
-          className={`${button} border-alert/60 text-alert hover:bg-alert/10`}
+          className={`${button} !text-alert`}
         >
           {t('cloud.deleteData')}
         </button>
@@ -228,7 +220,7 @@ export function DataPanel() {
               await signOut();
             })
           }
-          className={`${button} border-alert/60 text-alert hover:bg-alert/10`}
+          className={`${button} !text-alert`}
         >
           {t('cloud.deleteAccount')}
         </button>

@@ -2,9 +2,8 @@ import { useState, type FormEvent } from 'react';
 import { MIN_PASSWORD, validateSignUp } from '../auth/authErrors';
 import { useAuthStore } from '../auth/authStore';
 import { Field } from '../components/Field';
-import { LanguagePicker } from '../components/LanguagePicker';
 import { Masthead } from '../components/Masthead';
-import { Panel } from '../components/Panel';
+import { Notice, Panel } from '../components/Panel';
 import { useI18n, type MessageKey } from '../i18n';
 
 type Mode = 'signIn' | 'signUp' | 'reset';
@@ -56,31 +55,31 @@ export function SignIn() {
   const submitLabel = mode === 'reset' ? t('auth.sendResetLink') : title;
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-md flex-col px-4 pb-8">
+    <div className="mx-auto flex min-h-dvh max-w-lg flex-col px-5 pb-10">
       <Masthead />
 
-      <div className="mt-3 surface rounded-2xl p-4">
-        <LanguagePicker />
-      </div>
-
       {status === 'unconfigured' ? (
-        <Panel label={t('auth.notConfiguredTitle')} className="mt-3 border-amber/40" labelClassName="!text-amber">
-          <p className="text-sm text-muted">{t('auth.notConfiguredBody')}</p>
-          <button
-            type="button"
-            onClick={continueAsGuest}
-            className="mt-4 h-11 w-full rounded-xl border border-line-strong font-semibold transition-colors hover:border-fg/60"
-          >
+        <Panel label={t('auth.notConfiguredTitle')} className="mt-10">
+          <p className="text-label">{t('auth.notConfiguredBody')}</p>
+          <button type="button" onClick={continueAsGuest} className="btn btn-primary mt-5 w-full">
             {t('auth.continueWithout')}
           </button>
         </Panel>
       ) : status === 'loading' ? (
-        <p role="status" className="mt-6 text-center text-sm text-muted">
+        <p role="status" className="mt-10 text-label">
           {t('auth.checking')}
         </p>
       ) : (
-        <Panel label={title} className="mt-3">
-          <form onSubmit={submit} noValidate className="space-y-3">
+        <>
+          <section className="mt-8">
+            <button type="button" onClick={continueAsGuest} className="btn btn-quiet w-full">
+              {t('auth.useWithout')}
+            </button>
+            <p className="mt-3 text-[15px] text-muted">{t('auth.useWithoutHint')}</p>
+          </section>
+
+          <Panel label={title} className="mt-10">
+          <form onSubmit={submit} noValidate className="space-y-4">
             {mode === 'signUp' && (
               <Field label={t('auth.name')} value={name} onChange={setName} autoComplete="name" required />
             )}
@@ -115,67 +114,40 @@ export function SignIn() {
                 required
               />
             )}
-
-            {error && (
-              <p role="alert" className="border-l-2 border-alert pl-3 text-sm text-alert">
-                {t(error)}
-              </p>
-            )}
-            {notice && (
-              <p role="status" className="border-l-2 border-signal pl-3 text-sm text-fg">
-                {notice}
-              </p>
-            )}
+            <Notice tone="error">{error && t(error)}</Notice>
+            <Notice>{notice}</Notice>
 
             <button
               type="submit"
               disabled={busy}
-              className="h-11 w-full rounded-xl btn-primary font-semibold text-brand-ink transition-colors hover:btn-primary/85 disabled:opacity-60"
+              className="btn btn-primary w-full"
             >
               {busy ? t('auth.wait') : submitLabel}
             </button>
           </form>
-
-          <div className="mt-4 flex flex-col items-center gap-2 border-t border-line pt-3 text-sm">
-            {mode === 'signIn' && (
-              <>
-                <LinkButton onClick={() => switchMode('reset')}>{t('auth.forgot')}</LinkButton>
-                <LinkButton onClick={() => switchMode('signUp')}>{t('auth.toCreate')}</LinkButton>
-              </>
-            )}
-            {mode === 'signUp' && <LinkButton onClick={() => switchMode('signIn')}>{t('auth.toSignIn')}</LinkButton>}
-            {mode === 'reset' && <LinkButton onClick={() => switchMode('signIn')}>{t('auth.back')}</LinkButton>}
-          </div>
-        </Panel>
+            <div className="mt-4 flex flex-col items-start">
+              {mode === 'signIn' && (
+                <>
+                  <LinkButton onClick={() => switchMode('reset')}>{t('auth.forgot')}</LinkButton>
+                  <LinkButton onClick={() => switchMode('signUp')}>{t('auth.toCreate')}</LinkButton>
+                </>
+              )}
+              {mode === 'signUp' && <LinkButton onClick={() => switchMode('signIn')}>{t('auth.toSignIn')}</LinkButton>}
+              {mode === 'reset' && <LinkButton onClick={() => switchMode('signIn')}>{t('auth.back')}</LinkButton>}
+            </div>
+            <p className="mt-4 text-[15px] text-muted">{t('auth.privacy')}</p>
+          </Panel>
+        </>
       )}
 
-      {status !== 'unconfigured' && (
-        <div className="mt-3 surface rounded-2xl p-4 text-center">
-          <button
-            type="button"
-            onClick={continueAsGuest}
-            className="h-11 w-full rounded-xl border border-line-strong font-semibold transition-colors hover:border-fg/60"
-          >
-            {t('auth.useWithout')}
-          </button>
-          <p className="mt-2 text-xs text-label">{t('auth.useWithoutHint')}</p>
-        </div>
-      )}
-
-      <p className="mt-4 text-center text-xs leading-relaxed text-label">{t('auth.privacy')}</p>
-      <p className="mt-auto pt-6 text-center text-[11px] text-muted">{t('app.disclaimer')}</p>
+      <p className="mt-auto pt-10 text-[15px] text-muted">{t('app.disclaimer')}</p>
     </div>
   );
 }
 
-
 function LinkButton({ onClick, children }: { onClick(): void; children: string }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="text-label underline decoration-line-strong underline-offset-4 hover:text-fg hover:decoration-fg"
-    >
+    <button type="button" onClick={onClick} className="link min-h-11 text-[16px]">
       {children}
     </button>
   );

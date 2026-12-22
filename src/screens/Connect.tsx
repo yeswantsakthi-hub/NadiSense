@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { useAuthStore } from '../auth/authStore';
 import { useCloudStore } from '../cloud/cloudStore';
 import { ConsentPanel } from '../components/CloudPanels';
-import { BluetoothIcon, BoltIcon, PhoneIcon } from '../components/icons';
 import { Masthead } from '../components/Masthead';
+import { Segmented } from '../components/Segmented';
 import { isMessageKey, useI18n, type MessageKey } from '../i18n';
 import { navigate } from '../lib/route';
 import { SIM_SCENARIOS } from '../ring/SimulatedRing';
@@ -43,111 +43,78 @@ export function Connect() {
       .then((ok) => ok && navigate('/dashboard'));
   }, []);
 
-  const steps: { icon: typeof BoltIcon; title: MessageKey; hint: MessageKey }[] = [
-    { icon: BoltIcon, title: 'pair.step1', hint: 'pair.step1Hint' },
-    { icon: BluetoothIcon, title: 'pair.step2', hint: 'pair.step2Hint' },
-    { icon: PhoneIcon, title: 'pair.step3', hint: 'pair.step3Hint' },
+  const steps: { title: MessageKey; hint: MessageKey }[] = [
+    { title: 'pair.step1', hint: 'pair.step1Hint' },
+    { title: 'pair.step2', hint: 'pair.step2Hint' },
+    { title: 'pair.step3', hint: 'pair.step3Hint' },
   ];
   const errorKey = error && isMessageKey(error) ? error : null;
   const fix = errorKey ? FIX[errorKey] : undefined;
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-md flex-col px-4 pb-8">
+    <div className="mx-auto flex min-h-dvh max-w-lg flex-col px-5 pb-10">
       <Masthead
         active={connecting}
         title={connecting && kind === 'ring' ? t('pair.searching') : t('pair.title')}
         subtitle={t('pair.subtitle')}
       />
 
-      <ol className="mt-2 divide-y divide-line">
+      <ol className="mt-7 space-y-5">
         {steps.map(({ title, hint }, i) => (
-          <li key={title} className="flex items-baseline gap-4 py-3.5">
-            <span className="tabular w-4 shrink-0 text-[15px] font-semibold text-brand">{i + 1}</span>
+          <li key={title} className="flex gap-4">
+            <span className="num w-7 shrink-0 pt-1.5 text-[34px] text-fg">{i + 1}</span>
             <span className="min-w-0">
-              <span className="block text-[15px] font-medium">{t(title)}</span>
-              <span className="mt-0.5 block text-[13px] leading-relaxed text-label">{t(hint)}</span>
+              <span className="block text-[18px] font-semibold">{t(title)}</span>
+              <span className="block text-[16px] text-label">{t(hint)}</span>
             </span>
           </li>
         ))}
       </ol>
 
       {askConsent && (
-        <div className="mt-4">
+        <div className="mt-10">
           <ConsentPanel firstTime />
         </div>
       )}
 
       {error && (
-        <div role="alert" className="mt-4 rounded-xl border border-alert/50 bg-alert/10 px-4 py-3">
-          <p className="text-sm font-medium text-alert">{errorKey ? t(errorKey) : error}</p>
-          {fix && <p className="mt-1 text-xs leading-relaxed text-label">{t(fix)}</p>}
+        <div role="alert" className="mt-7">
+          <p className="text-[17px] font-semibold text-alert">{errorKey ? t(errorKey) : error}</p>
+          {fix && <p className="mt-1 text-[16px] text-label">{t(fix)}</p>}
         </div>
       )}
 
-      <button
-        type="button"
-        disabled={connecting || !bluetooth}
-        onClick={() => start('ring')}
-        className="mt-5 h-14 w-full rounded-xl btn-primary text-base font-semibold text-brand-ink transition hover:btn-primary/90 disabled:opacity-50"
-      >
+      <button type="button" disabled={connecting || !bluetooth} onClick={() => start('ring')} className="btn btn-primary mt-8 w-full">
         {connecting && kind === 'ring' ? t('pair.searching') : error ? t('pair.retry') : t('connect.pair')}
       </button>
-      {!bluetooth && <p className="mt-2 text-center text-xs text-amber">{t('connect.noBluetooth')}</p>}
-
-      <div className="my-5 flex items-center gap-3 text-xs text-muted">
-        <span className="h-px flex-1 bg-line" />
-        {t('pair.or')}
-        <span className="h-px flex-1 bg-line" />
-      </div>
+      {!bluetooth && <p className="mt-2 text-center text-[15px] text-amber">{t('connect.noBluetooth')}</p>}
 
       {!showDemo ? (
-        <button
-          type="button"
-          onClick={() => setShowDemo(true)}
-          className="h-12 w-full rounded-xl bg-white/[0.04] text-sm font-semibold ring-1 ring-line-strong transition hover:bg-white/[0.07]"
-        >
+        <button type="button" onClick={() => setShowDemo(true)} className="btn btn-quiet mt-3 w-full">
           {t('pair.tryDemo')}
         </button>
       ) : (
-        <div className="surface rounded-2xl p-4">
-          <p className="text-sm font-medium">{t('connect.demo')}</p>
-          <p className="mt-0.5 text-xs text-muted">{t('pair.demoHint')}</p>
-          <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label={t('connect.scenario')}>
-            {SIM_SCENARIOS.map((s) => (
-              <button
-                key={s}
-                type="button"
-                role="radio"
-                aria-checked={s === scenario}
-                onClick={() => setScenario(s)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
-                  s === scenario ? 'border border-brand/60 bg-brand/12 text-brand' : 'border border-line text-label hover:text-fg'
-                }`}
-              >
-                {t(scenarioKey(s))}
-              </button>
-            ))}
-          </div>
-          <button
-            type="button"
-            disabled={connecting}
-            onClick={() => start('sim')}
-            className="mt-4 h-12 w-full rounded-xl bg-panel-2 text-sm font-semibold transition hover:bg-line-strong disabled:opacity-60"
-          >
+        <section className="mt-10">
+          <h2 className="section-title">{t('connect.demo')}</h2>
+          <p className="mt-1 mb-4 text-[16px] text-label">{t('pair.demoHint')}</p>
+          <Segmented
+            legend={t('connect.scenario')}
+            hideLegend
+            value={scenario}
+            options={SIM_SCENARIOS.map((s) => ({ value: s, label: t(scenarioKey(s)) }))}
+            onChange={setScenario}
+          />
+          <button type="button" disabled={connecting} onClick={() => start('sim')} className="btn btn-quiet mt-5 w-full">
             {connecting && kind === 'sim' ? t('connect.starting') : t('connect.useDemo')}
           </button>
-        </div>
+        </section>
       )}
 
-      <div className="mt-auto pt-8 text-center text-[11px] leading-relaxed text-muted">
-        <p>{t('app.disclaimer')}</p>
-        <button
-          type="button"
-          onClick={signOut}
-          className="mt-3 text-label underline decoration-line-strong underline-offset-4 hover:text-fg"
-        >
+      <div className="mt-auto pt-10 text-[15px] text-muted">
+        <button type="button" onClick={signOut} className="link min-h-11">
           {account ? t('settings.signOut') : t('auth.signIn')}
         </button>
+        <p className="mt-2">{t('app.disclaimer')}</p>
       </div>
     </div>
   );

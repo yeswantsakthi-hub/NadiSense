@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { readShare } from '../cloud/api';
 import type { ShareSnapshot } from '../cloud/model';
 import { DayTable } from '../components/DayTable';
-import { LanguagePicker } from '../components/LanguagePicker';
+import { LanguageSelect } from '../components/LanguagePicker';
+import { Wordmark } from '../components/Logo';
 import { Panel } from '../components/Panel';
 import { useI18n, type MessageKey } from '../i18n';
 
@@ -22,26 +23,23 @@ export function ShareView({ token }: { token: string }) {
   }, [token]);
 
   return (
-    <div className="mx-auto min-h-dvh max-w-3xl px-4 pt-8 pb-10">
-      <header className="flex items-center justify-between">
-        <p className="keep-tracking font-mono text-sm font-semibold tracking-[0.3em]">
-          NADI<span className="text-signal">SENSE</span>
-        </p>
+    <div className="mx-auto min-h-dvh max-w-3xl px-5 pb-10">
+      <header className="flex h-16 items-center justify-between gap-4">
+        <Wordmark />
+        <LanguageSelect />
       </header>
-      <h1 className="mt-6 text-2xl font-semibold">{t('share.viewerTitle')}</h1>
+      <h1 className="page-title mt-6">{t('share.viewerTitle')}</h1>
 
-      <div className="mt-4 space-y-3">
+      <div className="mt-8 space-y-10">
         {state.status === 'loading' && <p className="text-sm text-muted">{t('history.loading')}</p>}
         {state.status === 'gone' && (
-          <Panel label={t('share.viewerTitle')}>
-            <p className="font-mono text-sm text-muted">{t('share.invalid')}</p>
-          </Panel>
+          <p className="text-[20px] font-medium text-label">{t('share.invalid')}</p>
         )}
         {state.status === 'ready' && (
           <>
             <Panel label={t('share.patient')} aside={<span>{t('share.generated', { date: date(state.snap.generatedAt) })}</span>}>
               <p className="text-lg font-semibold">{state.snap.name}</p>
-              <p className="mt-0.5 text-sm text-label">
+              <p className="text-label">
                 {[
                   state.snap.age !== null ? t('share.ageYears', { age: state.snap.age }) : null,
                   state.snap.sex !== 'unsaid' ? t(`profile.${state.snap.sex}` as MessageKey) : null,
@@ -54,15 +52,12 @@ export function ShareView({ token }: { token: string }) {
               {state.snap.days.length ? (
                 <DayTable rows={state.snap.days} />
               ) : (
-                <p className="font-mono text-sm text-muted">{t('history.none')}</p>
+                <p className="text-label">{t('history.none')}</p>
               )}
             </Panel>
           </>
         )}
-        <p className="border-l-2 border-amber pl-3 text-xs text-label">{t('share.disclaimer')}</p>
-        <div className="surface rounded-2xl p-4">
-          <LanguagePicker compact />
-        </div>
+        <p className="max-w-[60ch] text-[15px] text-label">{t('share.disclaimer')}</p>
       </div>
     </div>
   );

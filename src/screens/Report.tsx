@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useAuthStore } from '../auth/authStore';
 import { createShare, listShares, revokeShare, type ShareLink } from '../cloud/api';
 import { useCloudStore } from '../cloud/cloudStore';
-import { Panel } from '../components/Panel';
+import { Notice, Panel } from '../components/Panel';
 import { useI18n } from '../i18n';
 import { shareUrl } from '../lib/route';
 
@@ -45,49 +45,41 @@ export function Report() {
 
   if (!account) {
     return (
-      <div className="mx-auto max-w-3xl pt-2">
-        <Panel label={t('report.title')}>
-          <p className="text-sm text-muted">{t('cloud.guest')}</p>
-        </Panel>
-      </div>
+      <p className="text-label">{t('cloud.guest')}</p>
     );
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-3 pt-2">
-      <Panel label={t('report.title')}>
-        <p className="text-sm text-muted">{t('share.body')}</p>
-        {!consent.summaries && <p className="mt-2 text-xs text-amber">{t('share.needBackup')}</p>}
+    <div className="space-y-12">
+      <section>
+        <p className="max-w-[60ch] text-label">{t('share.body')}</p>
+        {!consent.summaries && <p className="mt-3 text-[16px] text-amber">{t('share.needBackup')}</p>}
         <button
           type="button"
           disabled={busy || !consent.summaries}
           onClick={() => run(() => createShare(account.name || account.email, profile))}
-          className="mt-3 h-11 w-full rounded-xl btn-primary font-semibold text-brand-ink hover:btn-primary/85 disabled:opacity-50"
+          className="btn btn-primary mt-5 w-full sm:w-auto"
         >
           {busy ? t('auth.wait') : t('share.create')}
         </button>
-        {error && (
-          <p role="alert" className="mt-3 border-l-2 border-alert pl-3 text-sm text-alert">
-            {t('err.generic')}
-          </p>
-        )}
-      </Panel>
+        <Notice tone="error" className="mt-3">{error && t('err.generic')}</Notice>
+      </section>
 
-      <Panel label={t('share.active')} aside={<span className="font-mono">{links.length}</span>}>
+      <Panel label={t('share.active')} aside={links.length}>
         {links.length === 0 ? (
-          <p className="text-sm text-muted">{t('share.none')}</p>
+          <p className="max-w-[60ch] text-label">{t('share.none')}</p>
         ) : (
           <ul className="divide-y divide-line">
             {links.map((l) => (
               <li key={l.token} className="flex flex-wrap items-center gap-2 py-2">
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-mono text-xs text-fg">{shareUrl(l.token)}</p>
-                  <p className="text-[11px] text-label">{t('share.expires', { date: date(l.expiresAt) })}</p>
+                  <p className="truncate text-[16px]">{shareUrl(l.token)}</p>
+                  <p className="text-[15px] text-muted">{t('share.expires', { date: date(l.expiresAt) })}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => copy(l.token)}
-                  className="h-9 rounded-xl border border-line-strong px-3 text-xs font-semibold hover:border-fg/60"
+                  className="btn btn-quiet btn-small"
                 >
                   {copied === l.token ? t('share.copied') : t('share.copy')}
                 </button>
@@ -95,7 +87,7 @@ export function Report() {
                   type="button"
                   disabled={busy}
                   onClick={() => run(() => revokeShare(l.token))}
-                  className="h-9 rounded-xl border border-alert/60 px-3 text-xs font-semibold text-alert hover:bg-alert/10 disabled:opacity-50"
+                  className="btn btn-quiet btn-small !text-alert"
                 >
                   {t('share.revoke')}
                 </button>

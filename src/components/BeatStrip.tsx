@@ -15,7 +15,7 @@ interface Props {
  * reports is drawn as one stylised pulse at its real time. No beats → a flat line; nothing invented.
  * Beats flagged for movement are drawn in the warning colour.
  */
-export function BeatStrip({ label, windowMs = 6000, className = '', colorVar = '--signal' }: Props) {
+export function BeatStrip({ label, windowMs = 6000, className = '', colorVar = '--trace' }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -25,9 +25,10 @@ export function BeatStrip({ label, windowMs = 6000, className = '', colorVar = '
 
     const css = getComputedStyle(document.documentElement);
     const color = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
-    const trace = color(colorVar, '#e5484d');
+    const trace = color(colorVar, '#f7f3f1');
     const warn = color('--amber', '#e8b44c');
-    const grid = color('--grid', 'rgba(255,255,255,0.05)');
+    const tick = color('--line-strong', '#453f3f');
+    const head = color('--brand-fill', '#d3202d');
 
     const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
     let width = 0;
@@ -56,17 +57,19 @@ export function BeatStrip({ label, windowMs = 6000, className = '', colorVar = '
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
       if (!width) return;
+      // The needle stops short of the edge, so a scrollbar or rounded screen corner never hides it.
+      const end = width - 24;
 
-      ctx.fillStyle = grid;
+      // One tick per second along the foot, like the time marks on a paper strip.
+      ctx.fillStyle = tick;
       for (let g = Math.ceil(left / 1000) * 1000; g <= now; g += 1000) {
-        ctx.fillRect(Math.round(((g - left) / windowMs) * width), 0, 1, height);
+        ctx.fillRect(Math.round(((g - left) / windowMs) * end), height - 8, 2, 8);
       }
-      for (let r = 1; r < 4; r++) ctx.fillRect(0, Math.round((height * r) / 4), width, 1);
 
       // Only beats that can still be on screen.
       const beats = beatLog.filter((b) => b.at > left - 1500);
-      const base = height * 0.8;
-      const amp = height * 0.62;
+      const base = height * 0.82;
+      const amp = height * 0.7;
       const yAt = (t: number) => {
         let v = 0;
         let motion = false;
@@ -80,27 +83,12 @@ export function BeatStrip({ label, windowMs = 6000, className = '', colorVar = '
         return { y: base - Math.min(1.3, v) * amp, motion };
       };
 
-      // Soft fill under the trace.
-      const fill = ctx.createLinearGradient(0, height * 0.1, 0, height);
-      fill.addColorStop(0, trace);
-      fill.addColorStop(1, 'transparent');
-      ctx.save();
-      ctx.globalAlpha = 0.16;
-      ctx.beginPath();
-      ctx.moveTo(0, height);
-      for (let x = 0; x <= width; x += 2) ctx.lineTo(x, yAt(left + (x / width) * windowMs).y);
-      ctx.lineTo(width, height);
-      ctx.closePath();
-      ctx.fillStyle = fill;
-      ctx.fill();
-      ctx.restore();
-
-      ctx.lineWidth = 2.25;
+      ctx.lineWidth = 3;
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';
       let current: boolean | null = null;
-      for (let x = 0; x <= width; x += 1) {
-        const t = left + (x / width) * windowMs;
+      for (let x = 0; x <= end; x += 1) {
+        const t = left + (x / end) * windowMs;
         const { y, motion } = yAt(t);
         if (motion !== current) {
           if (current !== null) ctx.stroke();
@@ -112,16 +100,11 @@ export function BeatStrip({ label, windowMs = 6000, className = '', colorVar = '
       }
       ctx.stroke();
 
-      const head = yAt(now);
-      ctx.fillStyle = head.motion ? warn : trace;
+      // The needle: where the trace is being written now.
+      ctx.fillStyle = head;
       ctx.beginPath();
-      ctx.arc(width - 4, head.y, 3.5, 0, Math.PI * 2);
+      ctx.arc(end, yAt(now).y, 6, 0, Math.PI * 2);
       ctx.fill();
-      ctx.globalAlpha = 0.25;
-      ctx.beginPath();
-      ctx.arc(width - 4, head.y, 8, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.globalAlpha = 1;
     };
     frame = requestAnimationFrame(draw);
 

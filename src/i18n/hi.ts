@@ -59,8 +59,6 @@ export const hi: Messages = {
   'vital.spo2': 'SpO₂',
   'vital.temp': 'त्वचा तापमान',
 
-  'tag.demo': 'डेमो',
-  'tag.ring': 'अंगूठी',
 
   'log.title': 'घटना लॉग',
   'log.empty': 'अभी कोई घटना नहीं।',
@@ -73,8 +71,6 @@ export const hi: Messages = {
   'ev.disconnected': 'डिस्कनेक्ट हुआ',
   'ev.scenario': 'डेमो परिदृश्य बदलकर {scenario} किया गया',
 
-  'session.title': 'सत्र',
-  'session.streamed': 'स्ट्रीम हुआ',
 
 
   'ecg.title': 'ECG जाँच',
@@ -178,8 +174,6 @@ export const hi: Messages = {
   'ev.reconnected': 'फिर से कनेक्ट हुआ',
   'reading.noData': 'अंगूठी की प्रतीक्षा…',
   'vital.rhythm': 'लय',
-  'session.packets': 'पैकेट',
-  'session.lastPacket': 'पिछला पैकेट',
 
   'app.disclaimer': 'NadiSense एक स्क्रीनिंग प्रोटोटाइप है, मेडिकल डिवाइस नहीं।',
   'rhythm.tagRegular': 'नियमित',
@@ -251,7 +245,6 @@ export const hi: Messages = {
   'pair.step3': 'अंगूठी फ़ोन के पास रखें',
   'pair.step3Hint': 'जोड़ते समय लगभग एक मीटर के भीतर।',
   'pair.retry': 'फिर कोशिश करें',
-  'pair.or': 'या',
   'pair.tryDemo': 'बिना अंगूठी डेमो आज़माएँ',
   'pair.demoHint': 'अंगूठी जैसे ही फ़ॉर्मेट में यथार्थ सिम्युलेटेड रीडिंग।',
   'pair.fixNotFound': 'देखें कि अंगूठी चार्ज और चालू है, फिर “फिर कोशिश करें” दबाकर “NadiSense” चुनें।',
@@ -277,8 +270,6 @@ export const hi: Messages = {
   'c.hold': 'स्थिर रहें',
   'c.place': 'अंगूठी पहनें',
   'c.noData': 'डेटा नहीं',
-  'c.flag': 'संभावित अनियमित',
-  'c.titleLive': 'हृदय गति {hr} bpm — रीडिंग भरोसेमंद',
   'c.titleHold': 'हलचल मिली — रीडिंग रुकी',
   'c.titlePlace': 'अंगूठी उंगली पर नहीं',
   'c.titleNoData': 'अंगूठी से डेटा नहीं',
@@ -293,19 +284,13 @@ export const hi: Messages = {
   'c.bFlag1': 'केवल जाँच — यह निदान नहीं है',
   'c.bFlag2': 'स्थिर बैठकर दोहराएँ, फिर डॉक्टर से मिलें',
   'c.chart': 'लाइव नाड़ी — अंगूठी से धड़कन समय',
-  'c.clean': 'साफ़',
-  'c.moving': 'हलचल',
-  'c.nominal': 'रीडिंग भरोसेमंद',
   'c.base': 'आधार {v}',
   'c.analysis': 'लय विश्लेषण',
-  'c.method': 'RMSSD · pNN50 · 2 मिनट',
   'c.validation': 'सत्यापन',
   'c.noValidation': 'अभी कोई सत्यापन सत्र नहीं — शुरू करें',
   'c.lastVal': 'पिछला: {id} · HR अंतर {hr} · SpO₂ अंतर {spo2}',
   'c.rule': 'सीमा',
-  'c.screening': 'जाँच',
   'home.measuring': 'माप रहे हैं',
-  'pulse.now': 'अभी',
   'status.aria': 'रीडिंग स्थिति',
 
   'acc.title': 'सटीकता रिपोर्ट',
@@ -369,7 +354,6 @@ export const hi: Messages = {
   'history.trendRhythm': 'लय · RMSSD ms',
   'history.flaggedDot': 'लाल बिंदु: उस सत्र की लय जाँच में संभावित अनियमित लय दिखी।',
 
-  'p.gate': 'रीडिंग जाँच',
 
   'diag.title': 'अंगूठी की स्थिति',
   'diag.checks': 'डेटा जाँच',

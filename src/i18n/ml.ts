@@ -59,8 +59,6 @@ export const ml: Messages = {
   'vital.spo2': 'SpO₂',
   'vital.temp': 'ചർമ താപം',
 
-  'tag.demo': 'ഡെമോ',
-  'tag.ring': 'മോതിരം',
 
   'log.title': 'ഇവന്റ് ലോഗ്',
   'log.empty': 'ഇതുവരെ ഇവന്റുകൾ ഇല്ല.',
@@ -73,8 +71,6 @@ export const ml: Messages = {
   'ev.disconnected': 'കണക്ഷൻ വിച്ഛേദിച്ചു',
   'ev.scenario': 'ഡെമോ സാഹചര്യം {scenario} ആക്കി മാറ്റി',
 
-  'session.title': 'സെഷൻ',
-  'session.streamed': 'സ്ട്രീം ചെയ്തു',
 
 
   'ecg.title': 'ECG പരിശോധന',
@@ -178,8 +174,6 @@ export const ml: Messages = {
   'ev.reconnected': 'വീണ്ടും കണക്റ്റ് ചെയ്തു',
   'reading.noData': 'മോതിരത്തിനായി കാത്തിരിക്കുന്നു…',
   'vital.rhythm': 'താളം',
-  'session.packets': 'പാക്കറ്റുകൾ',
-  'session.lastPacket': 'അവസാന പാക്കറ്റ്',
 
   'app.disclaimer': 'NadiSense ഒരു സ്ക്രീനിംഗ് പ്രോട്ടോടൈപ്പാണ്, മെഡിക്കൽ ഉപകരണമല്ല.',
   'rhythm.tagRegular': 'ക്രമം',
@@ -251,7 +245,6 @@ export const ml: Messages = {
   'pair.step3': 'മോതിരം ഫോണിനടുത്ത് വയ്ക്കുക',
   'pair.step3Hint': 'ജോടിയാക്കുമ്പോൾ ഏകദേശം ഒരു മീറ്ററിനുള്ളിൽ.',
   'pair.retry': 'വീണ്ടും ശ്രമിക്കുക',
-  'pair.or': 'അല്ലെങ്കിൽ',
   'pair.tryDemo': 'മോതിരമില്ലാതെ ഡെമോ പരീക്ഷിക്കുക',
   'pair.demoHint': 'മോതിരത്തിന്റെ അതേ ഫോർമാറ്റിൽ യഥാർത്ഥമായ സിമുലേറ്റഡ് റീഡിംഗുകൾ.',
   'pair.fixNotFound': 'മോതിരം ചാർജ് ചെയ്ത് ഓണാണോ എന്ന് നോക്കി, വീണ്ടും ശ്രമിക്കുക അമർത്തി “NadiSense” തിരഞ്ഞെടുക്കുക.',
@@ -277,8 +270,6 @@ export const ml: Messages = {
   'c.hold': 'അനങ്ങാതിരിക്കുക',
   'c.place': 'മോതിരം ധരിക്കുക',
   'c.noData': 'ഡാറ്റയില്ല',
-  'c.flag': 'ക്രമരഹിതമാകാം',
-  'c.titleLive': 'ഹൃദയമിടിപ്പ് {hr} bpm — റീഡിംഗ് വിശ്വസനീയം',
   'c.titleHold': 'ചലനം കണ്ടെത്തി — റീഡിംഗ് നിർത്തി',
   'c.titlePlace': 'മോതിരം വിരലിലില്ല',
   'c.titleNoData': 'മോതിരത്തിൽ നിന്ന് ഡാറ്റയില്ല',
@@ -293,19 +284,13 @@ export const ml: Messages = {
   'c.bFlag1': 'സ്ക്രീനിംഗ് മാത്രം — ഇത് രോഗനിർണയമല്ല',
   'c.bFlag2': 'അനങ്ങാതെ ഇരുന്ന് വീണ്ടും ചെയ്യുക, പിന്നെ ഡോക്ടറെ കാണുക',
   'c.chart': 'ലൈവ് നാഡി — മോതിരത്തിൽ നിന്നുള്ള മിടിപ്പ് സമയം',
-  'c.clean': 'ശുദ്ധം',
-  'c.moving': 'ചലനം',
-  'c.nominal': 'റീഡിംഗ് വിശ്വസനീയം',
   'c.base': 'അടിസ്ഥാനം {v}',
   'c.analysis': 'താള വിശകലനം',
-  'c.method': 'RMSSD · pNN50 · 2 മിനിറ്റ്',
   'c.validation': 'സാധൂകരണം',
   'c.noValidation': 'സാധൂകരണ സെഷൻ ഇല്ല — തുടങ്ങുക',
   'c.lastVal': 'അവസാനം: {id} · HR വ്യത്യാസം {hr} · SpO₂ വ്യത്യാസം {spo2}',
   'c.rule': 'പരിധി',
-  'c.screening': 'സ്ക്രീനിംഗ്',
   'home.measuring': 'അളക്കുന്നു',
-  'pulse.now': 'ഇപ്പോൾ',
   'status.aria': 'റീഡിംഗ് നില',
 
   'acc.title': 'കൃത്യത റിപ്പോർട്ട്',
@@ -369,7 +354,6 @@ export const ml: Messages = {
   'history.trendRhythm': 'താളം · RMSSD ms',
   'history.flaggedDot': 'ചുവന്ന കുത്ത്: ആ സെഷനിലെ താള പരിശോധന ക്രമരഹിത താളം ആകാമെന്ന് കാണിച്ചു.',
 
-  'p.gate': 'റീഡിംഗ് ഗേറ്റ്',
 
   'diag.title': 'മോതിര നില',
   'diag.checks': 'ഡാറ്റ പരിശോധനകൾ',
