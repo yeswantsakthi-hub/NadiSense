@@ -27,7 +27,7 @@ export function LanguageSelect() {
       aria-label={t('lang.label')}
       value={lang}
       onChange={(e) => setLang(e.target.value as Lang)}
-      className="h-11 cursor-pointer rounded-full bg-panel-2 px-4 text-[15px] font-medium text-fg hover:bg-panel-3"
+      className="h-11 cursor-pointer rounded-[10px] bg-panel-2 px-4 text-[15px] font-medium text-fg hover:bg-panel-3"
     >
       {LANGUAGES.map((l) => (
         <option key={l.code} value={l.code} lang={l.code}>

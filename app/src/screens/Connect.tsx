@@ -19,7 +19,7 @@ const FIX: Partial<Record<MessageKey, MessageKey>> = {
   'err.bleUnavailable': 'pair.fixBrowser',
 };
 
-/** Guided pairing: three checks, one big button, friendly errors, and a demo option. */
+/** Welcome and pairing in one screen: connect the ring or try the demo. No account needed. */
 export function Connect() {
   const { t } = useI18n();
   const { status, error, kind, scenario, connect, setScenario } = useSensorStore();
@@ -32,6 +32,9 @@ export function Connect() {
   const [showDemo, setShowDemo] = useState(false);
 
   const start = async (k: SourceKind) => {
+    // Starting without signing in is a choice to use the app on this phone only.
+    const auth = useAuthStore.getState();
+    if (auth.status !== 'signedIn') auth.continueAsGuest();
     if (await connect(k)) navigate('/dashboard');
   };
 
@@ -52,24 +55,43 @@ export function Connect() {
   const fix = errorKey ? FIX[errorKey] : undefined;
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-lg flex-col px-5 pb-10">
-      <Masthead
-        active={connecting}
-        title={connecting && kind === 'ring' ? t('pair.searching') : t('pair.title')}
-        subtitle={t('pair.subtitle')}
-      />
+    <div className="mx-auto flex min-h-dvh max-w-lg flex-col overflow-x-clip px-5 pb-10">
+      <Masthead searching={connecting && kind === 'ring'} title={connecting && kind === 'ring' ? t('pair.searching') : t('app.tagline')} />
 
-      <ol className="mt-7 space-y-5">
-        {steps.map(({ title, hint }, i) => (
-          <li key={title} className="flex gap-4">
-            <span className="num w-7 shrink-0 pt-1.5 text-[34px] text-fg">{i + 1}</span>
-            <span className="min-w-0">
-              <span className="block text-[18px] font-semibold">{t(title)}</span>
-              <span className="block text-[16px] text-label">{t(hint)}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
+      {error && (
+        <div role="alert" className="mt-5">
+          <p className="text-[17px] font-semibold text-alert">{errorKey ? t(errorKey) : error}</p>
+          {fix && <p className="mt-1 text-[16px] text-label">{t(fix)}</p>}
+        </div>
+      )}
+
+      {!showDemo ? (
+        <div className="mt-6 space-y-3">
+          <button type="button" disabled={connecting || !bluetooth} onClick={() => start('ring')} className="btn btn-primary w-full">
+            {connecting && kind === 'ring' ? t('pair.searching') : error ? t('pair.retry') : t('connect.pair')}
+          </button>
+          {!bluetooth && <p className="text-center text-[15px] text-amber">{t('connect.noBluetooth')}</p>}
+          <button type="button" onClick={() => setShowDemo(true)} className="btn btn-quiet w-full">
+            {t('pair.tryDemo')}
+          </button>
+        </div>
+      ) : (
+        <section className="mt-6">
+          <p className="mb-4 text-[16px] text-label">{t('pair.demoHint')}</p>
+          <Segmented
+            legend={t('connect.scenario')}
+            value={scenario}
+            options={SIM_SCENARIOS.map((s) => ({ value: s, label: t(scenarioKey(s)) }))}
+            onChange={setScenario}
+          />
+          <button type="button" disabled={connecting} onClick={() => start('sim')} className="btn btn-primary mt-5 w-full">
+            {connecting && kind === 'sim' ? t('connect.starting') : t('connect.useDemo')}
+          </button>
+          <button type="button" onClick={() => setShowDemo(false)} className="btn btn-quiet mt-3 w-full">
+            {t('connect.pair')}
+          </button>
+        </section>
+      )}
 
       {askConsent && (
         <div className="mt-10">
@@ -77,45 +99,35 @@ export function Connect() {
         </div>
       )}
 
-      {error && (
-        <div role="alert" className="mt-7">
-          <p className="text-[17px] font-semibold text-alert">{errorKey ? t(errorKey) : error}</p>
-          {fix && <p className="mt-1 text-[16px] text-label">{t(fix)}</p>}
-        </div>
-      )}
-
-      <button type="button" disabled={connecting || !bluetooth} onClick={() => start('ring')} className="btn btn-primary mt-8 w-full">
-        {connecting && kind === 'ring' ? t('pair.searching') : error ? t('pair.retry') : t('connect.pair')}
-      </button>
-      {!bluetooth && <p className="mt-2 text-center text-[15px] text-amber">{t('connect.noBluetooth')}</p>}
-
-      {!showDemo ? (
-        <button type="button" onClick={() => setShowDemo(true)} className="btn btn-quiet mt-3 w-full">
-          {t('pair.tryDemo')}
-        </button>
-      ) : (
+      {!showDemo && (
         <section className="mt-10">
-          <h2 className="section-title">{t('connect.demo')}</h2>
-          <p className="mt-1 mb-4 text-[16px] text-label">{t('pair.demoHint')}</p>
-          <Segmented
-            legend={t('connect.scenario')}
-            hideLegend
-            value={scenario}
-            options={SIM_SCENARIOS.map((s) => ({ value: s, label: t(scenarioKey(s)) }))}
-            onChange={setScenario}
-          />
-          <button type="button" disabled={connecting} onClick={() => start('sim')} className="btn btn-quiet mt-5 w-full">
-            {connecting && kind === 'sim' ? t('connect.starting') : t('connect.useDemo')}
-          </button>
+          <h2 className="section-title">{t('pair.title')}</h2>
+          <ol className="mt-4 space-y-4">
+            {steps.map(({ title, hint }, i) => (
+              <li key={title} className="flex gap-4">
+                <span className="num w-7 shrink-0 pt-2 text-[34px]">{i + 1}</span>
+                <span className="min-w-0">
+                  <span className="block text-[17px] font-semibold">{t(title)}</span>
+                  <span className="block text-[16px] text-label">{t(hint)}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
         </section>
       )}
 
-      <div className="mt-auto pt-10 text-[15px] text-muted">
-        <button type="button" onClick={signOut} className="link min-h-11">
-          {account ? t('settings.signOut') : t('auth.signIn')}
-        </button>
+      <footer className="mt-auto pt-10 text-[15px] text-muted">
+        {account ? (
+          <button type="button" onClick={signOut} className="link min-h-11">
+            {t('settings.signOut')}
+          </button>
+        ) : (
+          <a href="#/signin" className="link inline-flex min-h-11 items-center">
+            {t('auth.signIn')}
+          </a>
+        )}
         <p className="mt-2">{t('app.disclaimer')}</p>
-      </div>
+      </footer>
     </div>
   );
 }

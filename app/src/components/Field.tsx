@@ -66,7 +66,7 @@ export function Toggle({
         }`}
       >
         <span
-          className={`absolute top-0.5 size-[18px] rounded-full transition-transform ${checked ? 'bg-black' : 'bg-fg'} ${checked ? 'translate-x-[22px]' : 'translate-x-0.5'}`}
+          className={`absolute top-0.5 size-[18px] rounded-full transition-transform ${checked ? 'bg-bg' : 'bg-fg'} ${checked ? 'translate-x-[22px]' : 'translate-x-0.5'}`}
         />
       </label>
       <div className="min-w-0 flex-1">

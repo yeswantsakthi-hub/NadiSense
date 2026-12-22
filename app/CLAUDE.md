@@ -76,28 +76,32 @@ src/cloud/         optional Firestore backup + doctor links
   reference readings (oximeter HR/SpO₂, thermometer), per-session ring-mean vs reference difference,
   CSV export (samples and accuracy table) through the share sheet.
 
-## Design direction ("smoked paper")
-- Idea: the first pulse recorders scratched a white line into smoke-blackened paper. The app is a
-  white trace on true black, edge to edge. Dark only, flat.
-- **No cards.** Content sits on the page; sections (`Panel`) are a title plus content, separated by
-  space, with hairlines only between rows of a list. No icon tiles, chips, glows or gradients
-  (the ring drawing is the only shaded thing).
-- Tokens in `src/index.css`: black `#000`, control fill `#242020`, chalk text `#f7f3f1`, ash
-  `#b9b1af` / `#928a88`. Filled red (`brand-fill` `#d3202d`) means only the main action or a rhythm
-  flag. Green = trusted/connected, amber = hold still. Selected options are chalk with black text.
-  Vitals have no colours of their own.
-- Type: the Anek family for every script. Readings use `.num`: Anek Latin narrowed to 75 % width,
-  bold, tabular. Smallest text is 15px (tab bar 13px; 11px for one-word Indic labels).
+## Design direction ("palm leaf")
+- Idea: knowledge of the nadi was written on palm leaves in ink, and a vaidya reads the pulse with
+  three fingers. So: ink on leaf-gold, the live pulse written on a leaf strip, and three fingertips
+  dyed in alta. Light only. The user chose this direction ("Indian heritage").
+- **The three fingers are the reading checks** (`components/Fingers.tsx`): finger on, good signal,
+  still. A finger rests on the leaf when its check passes and lifts when it fails, always with a
+  text label. They must never suggest vata/pitta/kapha or pulse-shape results: v1 can't measure those.
+- `components/Leaf.tsx`: `LeafStrip` (live trace, welcome picture) and `LeafBundle` (History: one leaf
+  a day, tied with a cord). Leaves are for pulse and history only; everything else sits on the page
+  as plain lists with dividers. No cards, glows, icon tiles.
+- Tokens in `src/index.css`: page `#ecdcb2`, leaf `#d9be83`, controls `#f8eecf`, ink `#23160c`, muted
+  `#54402a` / `#644e34`. Filled red (`brand-fill` `#96101f`) means only the main action or a rhythm
+  flag. Green `#17563a` = passed/connected, brown `#7b3f00` = hold still. No orange, no black theme.
+- Type: Anek family for all scripts; Rozha One only for figures (`.num`) and the wordmark.
   Monospace only for the raw packet in Ring health.
-- Shared classes: `.page-title`, `.section-title`, `.label`, `.num`, `.btn` with `-primary` / `-quiet` /
-  `-small`, `.link`, `.bleed` (screen edge to screen edge). Reuse these instead of one-off styles.
-- Avoid: middle-dot strings, em-dash labels, all-caps labels, trailing arrows, two-colour wordmark.
-- Pulse (`Dashboard.tsx`): rhythm flag as a full-width red band, the heart rate as large as the phone
-  allows, the live trace (`BeatStrip`, amber while moving, one tick per second), the three reading
-  checks, then rows for SpO₂, skin temperature and rhythm. Every number goes through `shownVitals`.
-- Sign-in and pairing (`Masthead`, `RingArt`): the trace is threaded through the ring, drawn once.
-- Shell: plain black header (wordmark, text tabs on desktop, link and battery), bottom tab bar on
-  phones. Secondary screens sit in a max-w-2xl column. Motion is off under prefers-reduced-motion.
+- Shared classes: `.page-title`, `.section-title`, `.label`, `.num`, `.btn` (`-primary`, `-quiet`,
+  `-small`), `.link`, `.bleed`, `.leaf`. Avoid middle-dot strings, em-dash labels, all-caps, arrows.
+
+## Screen flow
+- Welcome (`/connect`) is the first screen for everyone: connect the ring or try the demo. No
+  account step; "Sign in" is a link there and in Settings → Account.
+- Four tabs: Pulse, History, Validate, Settings. Pulse shows the reading; `/details` has the rhythm
+  analysis and event log. Accuracy sits under Validate, the clinician report under History.
+- Settings is a short list opening `/ring`, `/diagnostics`, `/language`, `/account`, `/nadi` (v2).
+  `PARENT` in `App.tsx` gives sub-pages their back link and lit tab.
+- Every number on Pulse goes through `shownVitals`.
 
 ## Working rules for Claude Code
 - Keep `dsp/`, `ring/packets.ts`, `ring/readings.ts` and `validation/model.ts` free of React and

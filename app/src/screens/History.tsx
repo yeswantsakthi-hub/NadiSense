@@ -1,7 +1,7 @@
 import { lazy, Suspense, useState } from 'react';
 import { useAuthStore } from '../auth/authStore';
 import { localDay, rollupByDay } from '../cloud/model';
-import { DayTable } from '../components/DayTable';
+import { LeafBundle } from '../components/Leaf';
 import { Tag } from '../components/Panel';
 import { Segmented } from '../components/Segmented';
 import { sessionTrend } from '../dsp/trends';
@@ -45,14 +45,14 @@ export function History() {
         <p className="mt-12 max-w-[34ch] text-[20px] leading-snug font-medium text-label">{t('history.noneLocal')}</p>
       ) : (
         <>
+          <div className="mt-9 mb-12">
+            <LeafBundle rows={rows} />
+          </div>
           {points.length > 0 && (
-            <Suspense fallback={<div className="mt-8 h-44" />}>
+            <Suspense fallback={<div className="h-44" />}>
               <Trends points={points} />
             </Suspense>
           )}
-          <div className="mt-12">
-            <DayTable rows={rows} />
-          </div>
         </>
       )}
       <p className="mt-8 text-[15px] text-muted">{t('history.onDevice')}</p>

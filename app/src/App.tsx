@@ -1,8 +1,9 @@
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { useAuthStore } from './auth/authStore';
-import { ChartIcon, CheckListIcon, GearIcon, HeartIcon, SparkIcon } from './components/icons';
+import { ChartIcon, CheckListIcon, GearIcon, HeartIcon } from './components/icons';
 import { LinkChip } from './components/LinkChip';
 import { Wordmark } from './components/Logo';
+import { BackLink } from './components/Masthead';
 import { SessionMonitor } from './components/SessionMonitor';
 import { useDocumentLang, useI18n, type MessageKey } from './i18n';
 
@@ -10,12 +11,13 @@ import { readShareToken, type Route } from './lib/route';
 
 import { Connect } from './screens/Connect';
 import { Dashboard } from './screens/Dashboard';
+import { Details } from './screens/Details';
 import { Diagnostics } from './screens/Diagnostics';
 import { EcgCheck } from './screens/EcgCheck';
 import { History } from './screens/History';
 import { NadiInsights } from './screens/NadiInsights';
 import { Report } from './screens/Report';
-import { Settings } from './screens/Settings';
+import { AccountPage, LanguagePage, RingPage, Settings } from './screens/Settings';
 import { ShareView } from './screens/ShareView';
 import { SignIn } from './screens/SignIn';
 import { Validation } from './screens/Validation';
@@ -28,6 +30,7 @@ const SCREENS: Record<Route, () => ReactNode> = {
   '/signin': () => <SignIn />,
   '/connect': () => <Connect />,
   '/dashboard': () => <Dashboard />,
+  '/details': () => <Details />,
   '/validate': () => <Validation />,
   '/accuracy': () => (
     <Suspense fallback={null}>
@@ -39,19 +42,21 @@ const SCREENS: Record<Route, () => ReactNode> = {
   '/history': () => <History />,
   '/report': () => <Report />,
   '/settings': () => <Settings />,
+  '/ring': () => <RingPage />,
+  '/language': () => <LanguagePage />,
+  '/account': () => <AccountPage />,
   '/diagnostics': () => <Diagnostics />,
 };
 
 const NAV: { route: Route; label: MessageKey }[] = [
   { route: '/dashboard', label: 'nav.pulse' },
-  { route: '/validate', label: 'nav.validate' },
-  { route: '/nadi', label: 'nav.nadi' },
   { route: '/history', label: 'nav.history' },
+  { route: '/validate', label: 'nav.validate' },
   { route: '/settings', label: 'nav.settings' },
 ];
 
 /** Screens that need a live connection; without one we send people to Connect. */
-const NEEDS_SOURCE: Route[] = ['/dashboard', '/ecg', '/nadi'];
+const NEEDS_SOURCE: Route[] = ['/dashboard', '/details'];
 /** Full-screen pages without the header and tab bar. */
 const BARE: Route[] = ['/signin', '/connect'];
 
@@ -74,14 +79,28 @@ function useRoute(): Route {
   }, []);
 
   const home: Route = connected ? '/dashboard' : '/connect';
-  if (authStatus !== 'signedIn' && authStatus !== 'guest') return '/signin';
-  if (!route || route === '/signin') return home;
+  // Signing in is optional: people start on the welcome screen and can open sign-in from there.
+  if (authStatus !== 'signedIn' && authStatus !== 'guest') return route === '/signin' ? '/signin' : '/connect';
+  if (!route || (route === '/signin' && authStatus === 'signedIn')) return home;
   if (!connected && NEEDS_SOURCE.includes(route)) return '/connect';
   return route;
 }
 
+/** Pages that sit under a tab: they keep it lit and get a link back to it. */
+const PARENT: Partial<Record<Route, { route: Route; label: MessageKey }>> = {
+  '/details': { route: '/dashboard', label: 'nav.pulse' },
+  '/report': { route: '/history', label: 'nav.history' },
+  '/accuracy': { route: '/validate', label: 'val.title' },
+  '/ring': { route: '/settings', label: 'nav.settings' },
+  '/diagnostics': { route: '/settings', label: 'nav.settings' },
+  '/language': { route: '/settings', label: 'nav.settings' },
+  '/account': { route: '/settings', label: 'nav.settings' },
+  '/nadi': { route: '/settings', label: 'nav.settings' },
+  '/ecg': { route: '/settings', label: 'nav.settings' },
+};
+
 function isActive(navRoute: Route, route: Route): boolean {
-  return navRoute === route || (navRoute === '/history' && route === '/report') || (navRoute === '/validate' && route === '/accuracy') || (navRoute === '/settings' && route === '/diagnostics');
+  return navRoute === (PARENT[route]?.route ?? route);
 }
 
 /** Doctor links (#/share/<token>) are public pages outside the sign-in gate. */
@@ -141,6 +160,10 @@ function MainApp() {
 const TITLES: Partial<Record<Route, MessageKey>> = {
   '/history': 'nav.history',
   '/settings': 'nav.settings',
+  '/details': 'nav.details',
+  '/ring': 'link.ringShort',
+  '/language': 'lang.label',
+  '/account': 'settings.account',
   '/accuracy': 'acc.title',
   '/diagnostics': 'diag.title',
   '/report': 'report.title',
@@ -149,14 +172,19 @@ const TITLES: Partial<Record<Route, MessageKey>> = {
 function PageTitle({ route }: { route: Route }) {
   const { t } = useI18n();
   const key = TITLES[route];
-  if (!key) return null;
-  return <h1 className="page-title mb-6">{t(key)}</h1>;
+  const parent = PARENT[route];
+  return (
+    <>
+      {parent && <BackLink href={`#${parent.route}`}>{t(parent.label)}</BackLink>}
+      {key && <h1 className="page-title mb-6">{t(key)}</h1>}
+    </>
+  );
 }
 
 function AppHeader({ route }: { route: Route }) {
   const { t } = useI18n();
   return (
-    <header className="sticky top-0 z-20 bg-bg">
+    <header className="sticky top-0 z-30 bg-bg">
       <div className="mx-auto flex h-16 max-w-[1120px] items-center gap-10 px-5 lg:px-8">
         <a href="#/dashboard" aria-label="NadiSense" className="shrink-0">
           <Wordmark />
@@ -190,12 +218,11 @@ function AppHeader({ route }: { route: Route }) {
 const TAB_ICON: Record<string, (p: { className?: string }) => ReactNode> = {
   '/dashboard': HeartIcon,
   '/validate': CheckListIcon,
-  '/nadi': SparkIcon,
   '/history': ChartIcon,
   '/settings': GearIcon,
 };
 
-/** Phone navigation: standard bottom bar; the the active tab is chalk, the rest ash. */
+/** Phone navigation: standard bottom bar, active tab in ink with a red icon. */
 function TabBar({ route }: { route: Route }) {
   const { t } = useI18n();
   return (
