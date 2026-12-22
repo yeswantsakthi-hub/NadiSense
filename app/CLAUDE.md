@@ -76,29 +76,28 @@ src/cloud/         optional Firestore backup + doctor links
   reference readings (oximeter HR/SpO₂, thermometer), per-session ring-mean vs reference difference,
   CSV export (samples and accuracy table) through the share sheet.
 
-## Design direction (premium medical instrument, dark)
-- Dark only, flat. Tokens in `src/index.css`: black page `#050506`, no glows; cards are flat panels
-  (`.surface`: `#101113` with a hairline `rgba(255,255,255,.07)`, no gradient or shadow). Corners are
-  small (radius scale tightened in `@theme`). No tinted icon tiles, no decorative chips; prefer plain
-  lists with dividers over boxes inside boxes. Text `#eef0f3` / `#9aa3b2` / `#6b7380`.
-- Colour means something: red `#f23a45` (`brand`, white text on buttons) = brand and primary action (`.btn-primary`,
-  active tab, selection); green `#3ddc97` (`signal`) = live / trusted; brighter red `#ff4d5e` (`alert`) =
-  screening flags only (filled `<Tag tone="alert">` with ⚠); amber = hold still; coral heart,
-  cyan SpO₂, gold temperature, violet rhythm.
-- Type: the Anek family (Ek Type) for every script: Anek Latin, Devanagari, Tamil, Telugu, Kannada,
-  Malayalam, Bangla. Small `.label`s are plain sentence case; IBM Plex Mono only for raw data. Big
-  figures are semibold with tabular numerals.
-- Brand: `components/Logo.tsx` (ring + pulse mark, "Nadi**Sense**" wordmark). No emoji, no generic
-  stock icons; line icons in `components/icons.tsx`.
-- Pulse (`Dashboard.tsx`): hero card with status pill, the heart-rate dial (ticks lit to the HR,
-  heart pops per beat), the filled live waveform, and the reading gate as three check pills →
-  SpO₂ / temperature-drift / rhythm cards with 10-minute sparklines → side column: rhythm analysis
-  bars against the flag limits, event timeline, validation shortcut, disclaimer.
-- Sign-in and pairing: wordmark bar, then a plain large headline, the ring, and the
-  four v1 measurements as one line of text; numbered steps, flat red button.
-- Shell: sticky blurred header (wordmark, text tabs on desktop, link/battery pill, clock);
-  standard bottom tab bar on phones, active tab in brand red. Secondary screens have a large
-  page title and sit in a max-w-3xl column. Motion is subtle and off under prefers-reduced-motion.
+## Design direction ("smoked paper")
+- Idea: the first pulse recorders scratched a white line into smoke-blackened paper. The app is a
+  white trace on true black, edge to edge. Dark only, flat.
+- **No cards.** Content sits on the page; sections (`Panel`) are a title plus content, separated by
+  space, with hairlines only between rows of a list. No icon tiles, chips, glows or gradients
+  (the ring drawing is the only shaded thing).
+- Tokens in `src/index.css`: black `#000`, control fill `#242020`, chalk text `#f7f3f1`, ash
+  `#b9b1af` / `#928a88`. Filled red (`brand-fill` `#d3202d`) means only the main action or a rhythm
+  flag. Green = trusted/connected, amber = hold still. Selected options are chalk with black text.
+  Vitals have no colours of their own.
+- Type: the Anek family for every script. Readings use `.num`: Anek Latin narrowed to 75 % width,
+  bold, tabular. Smallest text is 15px (tab bar 13px; 11px for one-word Indic labels).
+  Monospace only for the raw packet in Ring health.
+- Shared classes: `.page-title`, `.section-title`, `.label`, `.num`, `.btn` with `-primary` / `-quiet` /
+  `-small`, `.link`, `.bleed` (screen edge to screen edge). Reuse these instead of one-off styles.
+- Avoid: middle-dot strings, em-dash labels, all-caps labels, trailing arrows, two-colour wordmark.
+- Pulse (`Dashboard.tsx`): rhythm flag as a full-width red band, the heart rate as large as the phone
+  allows, the live trace (`BeatStrip`, amber while moving, one tick per second), the three reading
+  checks, then rows for SpO₂, skin temperature and rhythm. Every number goes through `shownVitals`.
+- Sign-in and pairing (`Masthead`, `RingArt`): the trace is threaded through the ring, drawn once.
+- Shell: plain black header (wordmark, text tabs on desktop, link and battery), bottom tab bar on
+  phones. Secondary screens sit in a max-w-2xl column. Motion is off under prefers-reduced-motion.
 
 ## Working rules for Claude Code
 - Keep `dsp/`, `ring/packets.ts`, `ring/readings.ts` and `validation/model.ts` free of React and

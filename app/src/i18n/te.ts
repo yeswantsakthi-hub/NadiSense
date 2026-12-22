@@ -59,8 +59,6 @@ export const te: Messages = {
   'vital.spo2': 'SpO₂',
   'vital.temp': 'చర్మ ఉష్ణోగ్రత',
 
-  'tag.demo': 'డెమో',
-  'tag.ring': 'ఉంగరం',
 
   'log.title': 'ఈవెంట్ లాగ్',
   'log.empty': 'ఇంకా ఈవెంట్‌లు లేవు.',
@@ -73,8 +71,6 @@ export const te: Messages = {
   'ev.disconnected': 'డిస్‌కనెక్ట్ అయింది',
   'ev.scenario': 'డెమో సందర్భం {scenario}కి మార్చబడింది',
 
-  'session.title': 'సెషన్',
-  'session.streamed': 'ప్రసారమైంది',
 
 
   'ecg.title': 'ECG పరీక్ష',
@@ -178,8 +174,6 @@ export const te: Messages = {
   'ev.reconnected': 'మళ్ళీ కనెక్ట్ అయింది',
   'reading.noData': 'ఉంగరం కోసం వేచి ఉంది…',
   'vital.rhythm': 'లయ',
-  'session.packets': 'ప్యాకెట్లు',
-  'session.lastPacket': 'చివరి ప్యాకెట్',
 
   'app.disclaimer': 'NadiSense ఒక స్క్రీనింగ్ ప్రోటోటైప్, వైద్య పరికరం కాదు.',
   'rhythm.tagRegular': 'క్రమం',
@@ -251,7 +245,6 @@ export const te: Messages = {
   'pair.step3': 'ఉంగరాన్ని ఫోన్ దగ్గర ఉంచండి',
   'pair.step3Hint': 'జత చేసేటప్పుడు సుమారు ఒక మీటర్ లోపల.',
   'pair.retry': 'మళ్ళీ ప్రయత్నించండి',
-  'pair.or': 'లేదా',
   'pair.tryDemo': 'ఉంగరం లేకుండా డెమో ప్రయత్నించండి',
   'pair.demoHint': 'ఉంగరం లాంటి ఫార్మాట్‌లోనే వాస్తవికమైన సిమ్యులేటెడ్ రీడింగ్‌లు.',
   'pair.fixNotFound': 'ఉంగరం ఛార్జ్ అయి ఆన్‌లో ఉందో చూసి, మళ్ళీ ప్రయత్నించండి నొక్కి “NadiSense” ఎంచుకోండి.',
@@ -277,8 +270,6 @@ export const te: Messages = {
   'c.hold': 'కదలకండి',
   'c.place': 'ఉంగరం ధరించండి',
   'c.noData': 'డేటా లేదు',
-  'c.flag': 'అక్రమంగా ఉండవచ్చు',
-  'c.titleLive': 'హృదయ స్పందన {hr} bpm — రీడింగ్ నమ్మదగినది',
   'c.titleHold': 'కదలిక గుర్తించబడింది — రీడింగ్ ఆగింది',
   'c.titlePlace': 'ఉంగరం వేలిపై లేదు',
   'c.titleNoData': 'ఉంగరం నుండి డేటా లేదు',
@@ -293,19 +284,13 @@ export const te: Messages = {
   'c.bFlag1': 'స్క్రీనింగ్ మాత్రమే — ఇది నిర్ధారణ కాదు',
   'c.bFlag2': 'నిశ్చలంగా కూర్చుని మళ్లీ చేయండి, తర్వాత వైద్యుడిని సంప్రదించండి',
   'c.chart': 'లైవ్ నాడి — ఉంగరం నుండి స్పందన సమయం',
-  'c.clean': 'శుభ్రం',
-  'c.moving': 'కదలిక',
-  'c.nominal': 'రీడింగ్ నమ్మదగినది',
   'c.base': 'ఆధారం {v}',
   'c.analysis': 'లయ విశ్లేషణ',
-  'c.method': 'RMSSD · pNN50 · 2 నిమిషాలు',
   'c.validation': 'ధ్రువీకరణ',
   'c.noValidation': 'ధ్రువీకరణ సెషన్ లేదు — ప్రారంభించండి',
   'c.lastVal': 'చివరిది: {id} · HR తేడా {hr} · SpO₂ తేడా {spo2}',
   'c.rule': 'పరిమితి',
-  'c.screening': 'స్క్రీనింగ్',
   'home.measuring': 'కొలుస్తోంది',
-  'pulse.now': 'ఇప్పుడు',
   'status.aria': 'రీడింగ్ స్థితి',
 
   'acc.title': 'ఖచ్చితత్వ నివేదిక',
@@ -369,7 +354,6 @@ export const te: Messages = {
   'history.trendRhythm': 'లయ · RMSSD ms',
   'history.flaggedDot': 'ఎరుపు చుక్క: ఆ సెషన్ లయ తనిఖీలో అక్రమ లయ ఉండవచ్చని చూపింది.',
 
-  'p.gate': 'రీడింగ్ గేట్',
 
   'diag.title': 'ఉంగరం ఆరోగ్యం',
   'diag.checks': 'డేటా తనిఖీలు',

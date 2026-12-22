@@ -38,7 +38,7 @@ export function Diagnostics() {
       <Card>
         <p className="text-[15px] text-label">{source ? t('diag.waiting') : t('diag.noSource')}</p>
         {!source && (
-          <a href="#/connect" className="btn-primary mt-4 inline-flex h-11 items-center rounded-xl px-5 text-sm font-semibold">
+          <a href="#/connect" className="btn btn-primary mt-5">
             {t('settings.connect')}
           </a>
         )}
@@ -57,19 +57,16 @@ export function Diagnostics() {
           : { key: 'diag.poor', level: 'warn' };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-12">
       {/* The answer first. */}
       <Card>
-        <div className="flex items-start gap-4">
-          <span className={`grid size-12 shrink-0 place-items-center rounded-full ${failing ? 'bg-amber/15 text-amber' : 'bg-signal/15 text-signal'}`}>
-            {failing ? <span className="text-[22px] leading-none font-semibold">!</span> : <CheckIcon className="size-6" />}
-          </span>
+        <div>
           <div className="min-w-0">
-            <p className="text-[19px] leading-snug font-semibold">{failing ? t('diag.problems', { n: failing }) : t('diag.healthy')}</p>
-            <p className="mt-1 text-[13.5px] text-label">
+            <p className={`text-[24px] leading-snug font-bold ${failing ? 'text-amber' : 'text-signal'}`}>{failing ? t('diag.problems', { n: failing }) : t('diag.healthy')}</p>
+            <p className="mt-1 text-[16px] text-label">
               {t('diag.checked', { s: d.windowS, source: kind === 'sim' ? t('link.sim') : t('link.ringShort') })}
             </p>
-            {kind === 'sim' && <p className="mt-2 text-[13px] text-muted">{t('diag.simNote')}</p>}
+            {kind === 'sim' && <p className="mt-2 text-[15px] text-muted">{t('diag.simNote')}</p>}
           </div>
         </div>
       </Card>
@@ -79,12 +76,12 @@ export function Diagnostics() {
           <Row k={t('diag.connection')} v={d.maxGapMs > MAX_GAP_MS ? t('diag.gappy') : t('diag.steady')} level={d.maxGapMs > MAX_GAP_MS ? 'warn' : 'good'} />
           <Row k={t('diag.heartbeats')} v={t('diag.perMin', { n: d.beatsPerMin })} level={d.missedBeats ? 'warn' : 'good'} />
           <Row k={t('diag.contact')} v={t('diag.contactPct', { pct: d.fingerOnPct })} level={d.fingerOnPct >= 90 ? 'good' : 'warn'} />
-          <Row k={t('diag.quality')} v={`${t(quality.key)}${d.confidenceAvg === null ? '' : ` · ${d.confidenceAvg}`}`} level={quality.level}>
+          <Row k={t('diag.quality')} v={`${t(quality.key)}${d.confidenceAvg === null ? '' : ` (${d.confidenceAvg})`}`} level={quality.level}>
             <ConfidenceTrace now={now} />
           </Row>
           <Row
             k={t('diag.battery')}
-            v={`${d.battery ?? '––'}%${d.drainPctPerHour === null ? '' : ` · ${d.drainPctPerHour} %/h`}`}
+            v={`${d.battery ?? '––'}%${d.drainPctPerHour === null ? '' : ` (${d.drainPctPerHour} %/h)`}`}
             level={(d.battery ?? 100) > 15 ? 'good' : 'warn'}
           />
         </Rows>
@@ -95,21 +92,21 @@ export function Diagnostics() {
           {d.checks.map((c) => (
             <li key={c.id} className="flex items-center gap-3 py-3">
               <StatusIcon level={c.ok ? 'good' : 'warn'} />
-              <span className="min-w-0 flex-1 text-[14px]">{t(CHECK_TEXT[c.id])}</span>
-              <span className={`text-[13px] font-medium ${c.ok ? 'text-muted' : 'text-amber'}`}>{c.ok ? t('diag.ok') : c.count}</span>
+              <span className="min-w-0 flex-1 text-[16px]">{t(CHECK_TEXT[c.id])}</span>
+              <span className={`text-[16px] font-medium ${c.ok ? 'text-muted' : 'text-amber'}`}>{c.ok ? t('diag.ok') : c.count}</span>
             </li>
           ))}
         </Rows>
       </Card>
 
-      <details className="surface group rounded-2xl">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
+      <details className="group">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 min-h-11 section-title [&::-webkit-details-marker]:hidden">
           {t('diag.technical')}
           <span aria-hidden className="text-[18px] text-muted transition-transform group-open:rotate-90">
             ›
           </span>
         </summary>
-        <div className="space-y-5 px-5 pb-5">
+        <div className="mt-2 space-y-5">
           <Rows>
             <Row k={t('diag.packetsPerS')} v={`${d.packetsPerS}`} />
             <Row k={t('diag.maxGap')} v={`${d.maxGapMs} ms`} />
@@ -123,8 +120,8 @@ export function Diagnostics() {
           {latest && (
             <div>
               <p className="label">{t('diag.lastPacket')}</p>
-              <p className="mt-2 rounded-xl bg-black/30 px-3 py-2.5 font-mono text-[12.5px] break-all text-fg ring-1 ring-line">{hex(encodeLivePacket(latest))}</p>
-              <dl className="mt-3 grid grid-cols-1 gap-x-6 text-[13px] sm:grid-cols-2">
+              <p className="mt-2 rounded-lg bg-panel px-4 py-3 font-mono text-[14px] break-all">{hex(encodeLivePacket(latest))}</p>
+              <dl className="mt-3 grid grid-cols-1 gap-x-6 text-[14px] sm:grid-cols-2">
                 {(
                   [
                     ['timestamp_ms', latest.timestampMs],
@@ -147,7 +144,7 @@ export function Diagnostics() {
               </dl>
             </div>
           )}
-          <p className="text-[12.5px] text-muted">{t('diag.firmware')}</p>
+          <p className="text-[15px] text-muted">{t('diag.firmware')}</p>
         </div>
       </details>
     </div>
@@ -156,8 +153,8 @@ export function Diagnostics() {
 
 function Card({ title, children }: { title?: string; children: ReactNode }) {
   return (
-    <section className="surface rounded-2xl px-5 py-4">
-      {title && <h2 className="mb-1 text-[15px] font-semibold">{title}</h2>}
+    <section>
+      {title && <h2 className="section-title mb-1">{title}</h2>}
       {children}
     </section>
   );
@@ -172,8 +169,8 @@ function Row({ k, v, level, children }: { k: string; v: string; level?: Level; c
     <li className="py-3">
       <div className="flex items-center gap-3">
         {level && <StatusIcon level={level} />}
-        <span className="min-w-0 flex-1 text-[14px] text-label">{k}</span>
-        <span className="tabular text-right text-[14px] font-medium">{v}</span>
+        <span className="min-w-0 flex-1 text-[16px] text-label">{k}</span>
+        <span className="tabular text-right text-[16px] font-medium">{v}</span>
       </div>
       {children}
     </li>
@@ -182,11 +179,11 @@ function Row({ k, v, level, children }: { k: string; v: string; level?: Level; c
 
 function StatusIcon({ level }: { level: Level }) {
   return level === 'good' ? (
-    <span aria-hidden className="grid size-5 shrink-0 place-items-center rounded-full bg-signal/15 text-signal">
-      <CheckIcon className="size-3.5" />
+    <span aria-hidden className="grid size-5 shrink-0 place-items-center text-signal">
+      <CheckIcon className="size-5" />
     </span>
   ) : (
-    <span aria-hidden className="grid size-5 shrink-0 place-items-center rounded-full bg-amber/15 text-[12px] font-bold text-amber">
+    <span aria-hidden className="grid size-5 shrink-0 place-items-center text-[18px] font-bold text-amber">
       !
     </span>
   );
@@ -204,7 +201,7 @@ function ConfidenceTrace({ now }: { now: number }) {
   return (
     <svg role="img" aria-label={t('diag.traceAria')} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="mt-3 ml-8 h-12 w-[calc(100%-2rem)]">
       <line x1="0" x2={W} y1={y(80)} y2={y(80)} stroke="var(--muted)" strokeDasharray="3 3" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-      <path d={d} fill="none" stroke="var(--signal)" strokeWidth="1.75" vectorEffect="non-scaling-stroke" />
+      <path d={d} fill="none" stroke="var(--trace)" strokeWidth="1.75" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }

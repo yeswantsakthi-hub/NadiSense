@@ -2,7 +2,6 @@ import { lazy, Suspense, useState } from 'react';
 import { useAuthStore } from '../auth/authStore';
 import { localDay, rollupByDay } from '../cloud/model';
 import { DayTable } from '../components/DayTable';
-import { ChartIcon } from '../components/icons';
 import { Tag } from '../components/Panel';
 import { Segmented } from '../components/Segmented';
 import { sessionTrend } from '../dsp/trends';
@@ -28,47 +27,38 @@ export function History() {
   const points = sessionTrend(sessions, new Date(`${since}T00:00:00`).getTime());
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between gap-3">
-        <div className="w-full max-w-[15rem]">
-          <Segmented<Range>
-            legend={t('history.title')}
-            hideLegend
-            value={range}
-            options={[
-              { value: '7', label: t('history.days7') },
-              { value: '30', label: t('history.days30') },
-            ]}
-            onChange={setRange}
-          />
-        </div>
-        <Tag tone="label">{kind === 'sim' ? t('link.sim') : t('link.ringShort')}</Tag>
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Segmented<Range>
+          legend={t('history.title')}
+          hideLegend
+          value={range}
+          options={[
+            { value: '7', label: t('history.days7') },
+            { value: '30', label: t('history.days30') },
+          ]}
+          onChange={setRange}
+        />
+        <Tag tone="muted">{kind === 'sim' ? t('link.sim') : t('link.ringShort')}</Tag>
       </div>
       {rows.length === 0 ? (
-        <section className="surface rounded-2xl px-5 py-10 text-center">
-          <span aria-hidden className="mx-auto grid size-12 place-items-center rounded-full bg-white/5 text-label">
-            <ChartIcon className="size-6" />
-          </span>
-          <p className="mx-auto mt-4 max-w-xs text-[15px] text-label">{t('history.noneLocal')}</p>
-        </section>
+        <p className="mt-12 max-w-[34ch] text-[20px] leading-snug font-medium text-label">{t('history.noneLocal')}</p>
       ) : (
         <>
           {points.length > 0 && (
-            <section className="surface rounded-2xl px-5 pt-1 pb-5">
-              <Suspense fallback={<div className="mt-5 h-36" />}>
-                <Trends points={points} />
-              </Suspense>
-            </section>
+            <Suspense fallback={<div className="mt-8 h-44" />}>
+              <Trends points={points} />
+            </Suspense>
           )}
-          <section className="surface rounded-2xl px-5 py-3">
+          <div className="mt-12">
             <DayTable rows={rows} />
-          </section>
+          </div>
         </>
       )}
-      <p className="px-1 text-[12.5px] text-muted">{t('history.onDevice')}</p>
+      <p className="mt-8 text-[15px] text-muted">{t('history.onDevice')}</p>
       {account && (
-        <a href="#/report" className="block text-center text-sm text-label underline underline-offset-4 hover:text-fg">
-          {t('report.title')} →
+        <a href="#/report" className="link mt-4 inline-flex min-h-11 items-center">
+          {t('report.title')}
         </a>
       )}
     </div>

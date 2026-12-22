@@ -1,7 +1,7 @@
 import { useAuthStore } from '../auth/authStore';
 import { ConsentPanel, DataPanel, ProfilePanel } from '../components/CloudPanels';
 import { LanguagePicker } from '../components/LanguagePicker';
-import { Panel, Tag, type Tone } from '../components/Panel';
+import { Notice, Panel, Tag, type Tone } from '../components/Panel';
 import { Segmented } from '../components/Segmented';
 import { SIM_SCENARIOS } from '../ring/SimulatedRing';
 import { isMessageKey, useI18n, type MessageKey } from '../i18n';
@@ -20,50 +20,7 @@ export function Settings() {
   const { account, signOut } = useAuthStore();
 
   return (
-    <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2 [&>*]:min-w-0">
-      <div className="space-y-3">
-        <Panel label={t('settings.account')}>
-          {account ? (
-            <>
-              <p className="text-xs text-label">{t('settings.signedInAs')}</p>
-              <p className="mt-0.5 font-semibold">{account.name || account.email}</p>
-              {account.name && <p className="font-mono text-xs text-muted">{account.email}</p>}
-            </>
-          ) : (
-            <p className="text-sm text-muted">{t('settings.noAccount')}</p>
-          )}
-          <button
-            type="button"
-            onClick={signOut}
-            className="mt-3 h-10 w-full rounded-xl border border-line-strong text-sm font-semibold transition-colors hover:border-fg/60"
-          >
-            {account ? t('settings.signOut') : t('auth.signIn')}
-          </button>
-        </Panel>
-
-        <Panel label={t('lang.label')}>
-          <LanguagePicker compact />
-        </Panel>
-
-        <Panel label={t('settings.about')} className="border-amber/40">
-          <p className="text-sm font-semibold">{t('app.disclaimer')}</p>
-          <p className="mt-1 text-xs text-label">{t('settings.aboutBody')}</p>
-        </Panel>
-
-        {account ? (
-          <>
-            <ConsentPanel />
-            <DataPanel />
-          </>
-        ) : (
-          <Panel label={t('cloud.title')}>
-            <p className="text-sm text-muted">{t('cloud.guest')}</p>
-          </Panel>
-        )}
-      </div>
-
-      <div className="space-y-3">
-        {account && <ProfilePanel />}
+    <div className="space-y-12">
         <Panel label={t('settings.dataSource')} aside={<Tag tone={STATUS[status].tone}>{t(STATUS[status].key)}</Tag>}>
           <div className="space-y-4">
             <Segmented<SourceKind>
@@ -87,29 +44,57 @@ export function Settings() {
               type="button"
               disabled={status === 'connecting'}
               onClick={() => (source ? disconnect() : connect())}
-              className={`h-11 w-full rounded-xl border font-semibold transition-colors disabled:opacity-60 ${
-                source
-                  ? 'border-line-strong hover:border-fg/60'
-                  : 'border-signal/60 bg-signal/10 text-fg hover:bg-signal/15'
-              }`}
+              className={`btn w-full sm:w-auto ${source ? 'btn-quiet' : 'btn-primary'}`}
             >
               {source ? t('settings.disconnect') : t('settings.connect')}
             </button>
-            <a
-              href="#/diagnostics"
-              className="flex h-11 w-full items-center justify-center rounded-xl bg-white/[0.04] text-sm font-semibold ring-1 ring-line-strong transition hover:bg-white/[0.07]"
-            >
-              {t('diag.title')} →
+            <a href="#/diagnostics" className="link flex min-h-11 items-center">
+              {t('diag.title')}
             </a>
-            {error && (
-              <p role="alert" className="border-l-2 border-alert pl-3 text-sm text-alert">
-                {isMessageKey(error) ? t(error) : error}
-              </p>
-            )}
+            <Notice tone="error">{error && (isMessageKey(error) ? t(error) : error)}</Notice>
           </div>
         </Panel>
 
-      </div>
+        <Panel label={t('lang.label')}>
+          <LanguagePicker />
+        </Panel>
+
+        <Panel label={t('settings.account')}>
+          {account ? (
+            <>
+              <p className="label">{t('settings.signedInAs')}</p>
+              <p className="text-[18px] font-semibold">{account.name || account.email}</p>
+              {account.name && <p className="text-[16px] text-muted">{account.email}</p>}
+            </>
+          ) : (
+            <p className="text-label">{t('settings.noAccount')}</p>
+          )}
+          <button
+            type="button"
+            onClick={signOut}
+            className="btn btn-quiet btn-small mt-4"
+          >
+            {account ? t('settings.signOut') : t('auth.signIn')}
+          </button>
+        </Panel>
+
+
+
+        {account ? (
+          <>
+            <ConsentPanel />
+            <DataPanel />
+          </>
+        ) : (
+          <Panel label={t('cloud.title')}>
+            <p className="text-label">{t('cloud.guest')}</p>
+          </Panel>
+        )}
+        {account && <ProfilePanel />}
+        <Panel label={t('settings.about')}>
+          <p className="font-semibold">{t('app.disclaimer')}</p>
+          <p className="mt-1 max-w-[60ch] text-[16px] text-label">{t('settings.aboutBody')}</p>
+        </Panel>
     </div>
   );
 }

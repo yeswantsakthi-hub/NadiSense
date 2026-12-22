@@ -59,8 +59,6 @@ export const mr: Messages = {
   'vital.spo2': 'SpO₂',
   'vital.temp': 'त्वचेचे तापमान',
 
-  'tag.demo': 'डेमो',
-  'tag.ring': 'अंगठी',
 
   'log.title': 'घटना नोंद',
   'log.empty': 'अजून कोणत्याही घटना नाहीत.',
@@ -73,8 +71,6 @@ export const mr: Messages = {
   'ev.disconnected': 'जोडणी तुटली',
   'ev.scenario': 'डेमो परिस्थिती बदलून {scenario} केली',
 
-  'session.title': 'सत्र',
-  'session.streamed': 'स्ट्रीम झाले',
 
 
   'ecg.title': 'ECG तपासणी',
@@ -178,8 +174,6 @@ export const mr: Messages = {
   'ev.reconnected': 'पुन्हा जोडले',
   'reading.noData': 'अंगठीची प्रतीक्षा…',
   'vital.rhythm': 'लय',
-  'session.packets': 'पॅकेट्स',
-  'session.lastPacket': 'शेवटचे पॅकेट',
 
   'app.disclaimer': 'NadiSense हा एक स्क्रीनिंग प्रोटोटाइप आहे, वैद्यकीय उपकरण नाही.',
   'rhythm.tagRegular': 'नियमित',
@@ -251,7 +245,6 @@ export const mr: Messages = {
   'pair.step3': 'अंगठी फोनजवळ ठेवा',
   'pair.step3Hint': 'जोडताना सुमारे एक मीटरच्या आत.',
   'pair.retry': 'पुन्हा प्रयत्न करा',
-  'pair.or': 'किंवा',
   'pair.tryDemo': 'अंगठीशिवाय डेमो वापरून पाहा',
   'pair.demoHint': 'अंगठीसारख्याच फॉरमॅटमध्ये वास्तववादी सिम्युलेटेड रीडिंग्ज.',
   'pair.fixNotFound': 'अंगठी चार्ज आणि सुरू आहे का ते पाहा, मग पुन्हा प्रयत्न करा दाबून “NadiSense” निवडा.',
@@ -277,8 +270,6 @@ export const mr: Messages = {
   'c.hold': 'स्थिर राहा',
   'c.place': 'अंगठी घाला',
   'c.noData': 'डेटा नाही',
-  'c.flag': 'संभाव्य अनियमित',
-  'c.titleLive': 'हृदय गती {hr} bpm — वाचन विश्वसनीय',
   'c.titleHold': 'हालचाल आढळली — वाचन थांबले',
   'c.titlePlace': 'अंगठी बोटावर नाही',
   'c.titleNoData': 'अंगठीकडून डेटा नाही',
@@ -293,19 +284,13 @@ export const mr: Messages = {
   'c.bFlag1': 'फक्त तपासणी — हे निदान नाही',
   'c.bFlag2': 'स्थिर बसून पुन्हा करा, नंतर डॉक्टरांचा सल्ला घ्या',
   'c.chart': 'लाइव्ह नाडी — अंगठीकडून ठोक्यांची वेळ',
-  'c.clean': 'स्वच्छ',
-  'c.moving': 'हालचाल',
-  'c.nominal': 'वाचन विश्वसनीय',
   'c.base': 'आधार {v}',
   'c.analysis': 'लय विश्लेषण',
-  'c.method': 'RMSSD · pNN50 · 2 मिनिटे',
   'c.validation': 'पडताळणी',
   'c.noValidation': 'अजून पडताळणी सत्र नाही — सुरू करा',
   'c.lastVal': 'शेवटचे: {id} · HR फरक {hr} · SpO₂ फरक {spo2}',
   'c.rule': 'मर्यादा',
-  'c.screening': 'तपासणी',
   'home.measuring': 'मोजत आहे',
-  'pulse.now': 'आता',
   'status.aria': 'वाचन स्थिती',
 
   'acc.title': 'अचूकता अहवाल',
@@ -369,7 +354,6 @@ export const mr: Messages = {
   'history.trendRhythm': 'लय · RMSSD ms',
   'history.flaggedDot': 'लाल बिंदू: त्या सत्राच्या लय तपासणीत संभाव्य अनियमित लय दिसली.',
 
-  'p.gate': 'वाचन तपासणी',
 
   'diag.title': 'अंगठीची स्थिती',
   'diag.checks': 'डेटा तपासण्या',

@@ -11,7 +11,7 @@ export default function Trends({ points }: { points: TrendPoint[] }) {
   const { t, lang } = useI18n();
   const day = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short' });
   const time = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-  if (points.length < 2) return <p className="mt-4 text-xs text-muted">{t('history.trendMore')}</p>;
+  if (points.length < 2) return <p className="mt-8 text-label">{t('history.trendMore')}</p>;
 
   // One tick per local midnight, so a day with several sessions is labelled once.
   const first = new Date(points[0]!.at);
@@ -32,7 +32,7 @@ export default function Trends({ points }: { points: TrendPoint[] }) {
       ticks={dayTicks}
       interval="preserveStartEnd"
       tickFormatter={(v: number) => day.format(v)}
-      tick={{ fill: CHART.muted, fontSize: 10 }}
+      tick={{ fill: CHART.muted, fontSize: 13 }}
       stroke={CHART.line}
       minTickGap={24}
     />
@@ -46,9 +46,9 @@ export default function Trends({ points }: { points: TrendPoint[] }) {
         const pt = p.payload as TrendPoint;
         const v = p.value as number;
         return (
-          <div className="rounded-xl border border-line-strong bg-panel px-2 py-1 text-[11px]">
+          <div className="rounded-lg bg-panel-3 px-3 py-2 text-[15px]">
             <p className="text-label">{time.format(pt.at)}</p>
-            <p className="font-mono">
+            <p className="tabular font-semibold">
               {v > 0 && unit === '°C' ? '+' : ''}
               {v.toFixed(digits)} {unit}
               {pt.irregular && <span className="ml-1 text-alert">⚠ {t('rhythm.tagIrregular')}</span>}
@@ -60,32 +60,32 @@ export default function Trends({ points }: { points: TrendPoint[] }) {
   );
 
   return (
-    <div className="mt-5 space-y-4">
+    <div className="mt-10 space-y-10">
       {hasData(points, 'hr') && (
-        <Chart title={`${t('vital.hr')} · bpm`} label={t('history.trendAria', { metric: t('vital.hr') })}>
+        <Chart title={`${t('vital.hr')} (bpm)`} label={t('history.trendAria', { metric: t('vital.hr') })}>
           <LineChart data={points} margin={{ top: 6, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid stroke={CHART.grid} vertical={false} />
             {axisX}
-            <YAxis domain={hrAxis.domain} ticks={hrAxis.ticks} width={34} tick={{ fill: CHART.muted, fontSize: 10 }} stroke={CHART.line} allowDecimals={false} />
+            <YAxis domain={hrAxis.domain} ticks={hrAxis.ticks} width={40} tick={{ fill: CHART.muted, fontSize: 13 }} stroke={CHART.line} allowDecimals={false} />
             {tip('bpm')}
-            <Line dataKey="hr" stroke={CHART.signal} strokeWidth={2} dot={{ r: 2.5, fill: CHART.signal }} connectNulls isAnimationActive={false} />
+            <Line dataKey="hr" stroke={CHART.fg} strokeWidth={2} dot={{ r: 2.5, fill: CHART.fg }} connectNulls isAnimationActive={false} />
           </LineChart>
         </Chart>
       )}
 
       {hasData(points, 'driftC') ? (
-        <Chart title={`${t('history.trendDrift')} · °C`} label={t('history.trendAria', { metric: t('history.trendDrift') })}>
+        <Chart title={`${t('history.trendDrift')} (°C)`} label={t('history.trendAria', { metric: t('history.trendDrift') })}>
           <LineChart data={points} margin={{ top: 6, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid stroke={CHART.grid} vertical={false} />
             {axisX}
-            <YAxis domain={driftAxis.domain} ticks={driftAxis.ticks} width={34} tickFormatter={(v: number) => v.toFixed(1)} tick={{ fill: CHART.muted, fontSize: 10 }} stroke={CHART.line} />
+            <YAxis domain={driftAxis.domain} ticks={driftAxis.ticks} width={40} tickFormatter={(v: number) => v.toFixed(1)} tick={{ fill: CHART.muted, fontSize: 13 }} stroke={CHART.line} />
             <ReferenceLine y={0} stroke={CHART.label} strokeDasharray="4 3" />
             {tip('°C', 1)}
-            <Line dataKey="driftC" stroke={CHART.temp} strokeWidth={2} dot={{ r: 2.5, fill: CHART.temp }} connectNulls isAnimationActive={false} />
+            <Line dataKey="driftC" stroke={CHART.fg} strokeWidth={2} dot={{ r: 2.5, fill: CHART.fg }} connectNulls isAnimationActive={false} />
           </LineChart>
         </Chart>
       ) : (
-        <p className="text-xs text-muted">{t('history.baselineWait')}</p>
+        <p className="text-label">{t('history.baselineWait')}</p>
       )}
 
       {hasData(points, 'rmssdMs') && (
@@ -93,29 +93,34 @@ export default function Trends({ points }: { points: TrendPoint[] }) {
           <LineChart data={points} margin={{ top: 6, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid stroke={CHART.grid} vertical={false} />
             {axisX}
-            <YAxis width={34} tick={{ fill: CHART.muted, fontSize: 10 }} stroke={CHART.line} allowDecimals={false} />
+            <YAxis width={40} tick={{ fill: CHART.muted, fontSize: 13 }} stroke={CHART.line} allowDecimals={false} />
             {tip('ms')}
             <Line
               dataKey="rmssdMs"
-              stroke={CHART.rhythm}
+              stroke={CHART.fg}
               strokeWidth={2}
               connectNulls
               isAnimationActive={false}
-              dot={(props: { cx?: number; cy?: number; payload?: TrendPoint; index?: number }) => (
-                <circle
-                  key={props.index}
-                  cx={props.cx}
-                  cy={props.cy}
-                  r={props.payload?.irregular ? 4 : 2.5}
-                  fill={props.payload?.irregular ? CHART.alert : CHART.rhythm}
-                />
-              )}
+              dot={(props: { cx?: number; cy?: number; payload?: TrendPoint; index?: number }) =>
+                // A session too short for a rhythm result has no value, so it gets no dot.
+                props.payload?.rmssdMs == null ? (
+                  <g key={props.index} />
+                ) : (
+                  <circle
+                    key={props.index}
+                    cx={props.cx}
+                    cy={props.cy}
+                    r={props.payload.irregular ? 4 : 2.5}
+                    fill={props.payload.irregular ? CHART.alert : CHART.fg}
+                  />
+                )
+              }
             />
           </LineChart>
         </Chart>
       )}
       {points.some((p) => p.irregular) && (
-        <p className="-mt-2 flex items-center gap-1.5 text-xs text-label">
+        <p className="-mt-6 flex items-center gap-2 text-[15px] text-label">
           <span aria-hidden className="size-2 rounded-full bg-alert" />
           {t('history.flaggedDot')}
         </p>
@@ -144,8 +149,8 @@ function niceAxis(values: (number | null)[], pad: number, unit: number, step: nu
 function Chart({ title, label, children }: { title: string; label: string; children: ReactElement }) {
   return (
     <figure>
-      <figcaption className="label mb-2">{title}</figcaption>
-      <div role="img" aria-label={label} className="h-36 rounded-lg bg-panel-2 pt-2 pr-1">
+      <figcaption className="section-title mb-3">{title}</figcaption>
+      <div role="img" aria-label={label} className="h-44">
         <ResponsiveContainer width="100%" height="100%">
           {children}
         </ResponsiveContainer>

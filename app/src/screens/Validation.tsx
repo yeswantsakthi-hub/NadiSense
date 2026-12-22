@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Field } from '../components/Field';
-import { Panel, Tag } from '../components/Panel';
+import { BeatStrip } from '../components/BeatStrip';
+import { Notice, Panel, Tag } from '../components/Panel';
 import { RingGauge } from '../components/RingGauge';
+import { Segmented } from '../components/Segmented';
 import { useI18n, type MessageKey } from '../i18n';
 import { duration } from '../lib/format';
 import { shareFile } from '../lib/shareFile';
@@ -90,18 +92,18 @@ export function Validation() {
   };
 
   return (
-    <div className="space-y-4 pt-2">
+    <div className="space-y-10">
       <header>
-        <h1 className="text-[26px] leading-tight font-semibold tracking-tight">{t('val.title')}</h1>
-        <p className="mt-0.5 text-sm text-label">{t('val.subtitle')}</p>
+        <h1 className="page-title">{t('val.title')}</h1>
+        <p className="mt-2 text-[17px] text-label">{t('val.subtitle')}</p>
       </header>
 
       <Stepper current={STEP_INDEX[phase.step]} />
 
       {phase.step === 'setup' && (
-        <section className="surface rounded-2xl p-5">
+        <section>
           {kind === 'sim' && source && (
-            <p className="mb-3 rounded-xl bg-amber/10 px-3 py-2 text-xs text-amber">{t('val.simWarning')}</p>
+            <p className="mb-5 font-medium text-amber">{t('val.simWarning')}</p>
           )}
           <Field
             label={t('val.volunteer')}
@@ -122,38 +124,29 @@ export function Validation() {
             </p>
           )}
 
-          <p className="label mt-4 mb-2">{t('val.duration')}</p>
-          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t('val.duration')}>
-            {DURATIONS_S.map((s) => (
-              <button
-                key={s}
-                type="button"
-                role="radio"
-                aria-checked={s === plannedS}
-                onClick={() => setPlannedS(s)}
-                className={`rounded-lg px-4 py-2 text-sm font-medium transition ${
-                  s === plannedS ? 'border border-brand/60 bg-brand/12 text-brand' : 'border border-line text-label hover:text-fg'
-                }`}
-              >
-                {t('val.minutes', { n: s / 60 })}
-              </button>
-            ))}
+          <div className="mt-6">
+            <Segmented
+              legend={t('val.duration')}
+              value={String(plannedS)}
+              options={DURATIONS_S.map((s) => ({ value: String(s), label: t('val.minutes', { n: s / 60 }) }))}
+              onChange={(s) => setPlannedS(Number(s))}
+            />
           </div>
 
-          <p className="mt-4 text-xs leading-relaxed text-muted">{t('val.intro')}</p>
+          <p className="mt-6 max-w-[60ch] text-[15px] text-muted">{t('val.intro')}</p>
 
           {source ? (
             <button
               type="button"
               onClick={start}
-              className="mt-5 h-14 w-full rounded-xl btn-primary text-base font-semibold text-brand-ink transition hover:btn-primary/90"
+              className="btn btn-primary mt-6 w-full"
             >
               {t('val.startFor', { id: code.trim() || '––' })}
             </button>
           ) : (
             <a
               href="#/connect"
-              className="mt-5 flex h-14 w-full items-center justify-center rounded-xl border border-signal/60 font-semibold"
+              className="btn btn-primary mt-6 w-full"
             >
               {t('val.needRing')}
             </a>
@@ -187,37 +180,28 @@ export function Validation() {
           <button
             type="button"
             onClick={nextVolunteer}
-            className="h-14 w-full rounded-xl btn-primary text-base font-semibold text-brand-ink transition hover:btn-primary/90"
+            className="btn btn-primary w-full"
           >
             {t('val.nextVolunteer', { id: nextVolunteerId(sessions[0]?.volunteerId ?? null) })}
           </button>
         </>
       )}
 
-      <Panel label={t('val.past')} aside={<span className="font-mono">{sessions.length}</span>}>
+      <Panel label={t('val.past')} aside={sessions.length}>
         {sessions.length === 0 ? (
-          <p className="text-sm text-muted">{t('val.none')}</p>
+          <p className="text-label">{t('val.none')}</p>
         ) : (
           <>
-            <button
-              type="button"
-              onClick={exportAll}
-              className="mb-3 h-11 w-full rounded-xl border border-brand/50 text-sm font-semibold text-brand transition hover:bg-brand/10"
-            >
-              {t('val.exportAll')}
-            </button>
-            <a
-              href="#/accuracy"
-              className="mb-3 flex h-11 w-full items-center justify-center rounded-xl bg-white/[0.04] text-sm font-semibold ring-1 ring-line-strong transition hover:bg-white/[0.07]"
-            >
-              {t('acc.title')} →
-            </a>
-            {message && (
-              <p role="status" className="mb-2 text-xs text-signal">
-                {message}
-              </p>
-            )}
-            <ul className="divide-y divide-line">
+            <div className="flex flex-wrap gap-2">
+              <a href="#/accuracy" className="btn btn-quiet btn-small">
+                {t('acc.title')}
+              </a>
+              <button type="button" onClick={exportAll} className="btn btn-quiet btn-small">
+                {t('val.exportAll')}
+              </button>
+            </div>
+            <Notice className="mt-3">{message}</Notice>
+            <ul className="mt-4 divide-y divide-line">
               {sessions.map((s) => (
                 <SessionRow key={s.id} session={s} />
               ))}
@@ -235,8 +219,8 @@ function Stepper({ current }: { current: number }) {
     <ol className="grid grid-cols-4 gap-2" aria-label={t('val.steps')}>
       {STEP_KEYS.map((key, i) => (
         <li key={key} aria-current={i === current ? 'step' : undefined} className="min-w-0">
-          <span className={`block h-1 rounded-full ${i <= current ? 'bg-signal' : 'bg-panel-2'}`} />
-          <span className={`mt-1.5 block truncate text-[11px] ${i === current ? 'font-medium text-fg' : 'text-muted'}`}>
+          <span className={`block h-1 rounded-full ${i <= current ? 'bg-fg' : 'bg-panel-3'}`} />
+          <span className={`tight-label mt-2 block truncate text-[15px] ${i === current ? 'font-semibold text-fg' : 'text-muted'}`}>
             {t(key)}
           </span>
         </li>
@@ -279,52 +263,55 @@ function Recorder({ draft, onFinish, onCancel }: { draft: Draft; onFinish(d: Dra
   const vitals = shownVitals(latest, lastPacketAt, now);
   const usable = count.n ? Math.round((100 * count.ok) / count.n) : 0;
   return (
-    <section className="flex flex-col items-center surface rounded-2xl px-5 pt-6 pb-5">
-      <Tag tone="signal">{draft.volunteerId}</Tag>
+    <section className="flex flex-col items-center">
+      <p className="text-[20px] font-semibold">{draft.volunteerId}</p>
       <RingGauge
         value={1 - left / (draft.plannedS * 1000)}
-        size={220}
-        stroke={12}
+        size={260}
+        stroke={8}
         sweep={300}
         label={`${t('val.running')} ${duration(left + 999)}`}
         className="mt-3"
       >
-        <span className="font-mono text-6xl leading-none font-bold">{duration(left + 999)}</span>
-        <span className="mt-2 text-xs text-label">{t('val.running')}</span>
+        <span className="num text-[96px]">{duration(left + 999)}</span>
+        <span className="mt-5 text-[16px] text-label">{t('val.running')}</span>
       </RingGauge>
+      <div className="bleed mt-2">
+        <BeatStrip label={t('pulse.aria')} className="h-24" />
+      </div>
 
-      <dl className="mt-2 grid w-full grid-cols-3 gap-2 text-center">
-        <div className="rounded-xl bg-panel-2 py-2">
-          <dt className="text-[11px] text-muted">{t('val.hr')}</dt>
-          <dd className="font-mono text-lg">{vitals.hrBpm ?? '––'}</dd>
+      <dl className="mt-6 grid w-full grid-cols-3 gap-4">
+        <div>
+          <dt className="label">{t('val.hr')}</dt>
+          <dd className="num mt-3 text-[44px]">{vitals.hrBpm ?? '––'}</dd>
         </div>
-        <div className="rounded-xl bg-panel-2 py-2">
-          <dt className="text-[11px] text-muted">SpO₂</dt>
-          <dd className="font-mono text-lg">{vitals.spo2Pct ?? '––'}</dd>
+        <div>
+          <dt className="label">SpO₂</dt>
+          <dd className="num mt-3 text-[44px]">{vitals.spo2Pct ?? '––'}</dd>
         </div>
-        <div className="rounded-xl bg-panel-2 py-2">
-          <dt className="text-[11px] text-muted">{t('val.usable')}</dt>
-          <dd className={`font-mono text-lg ${usable < 60 && count.n > 10 ? 'text-amber' : ''}`}>{usable}%</dd>
+        <div>
+          <dt className="label">{t('val.usable')}</dt>
+          <dd className={`num mt-3 text-[44px] ${usable < 60 && count.n > 10 ? 'text-amber' : ''}`}>{usable}%</dd>
         </div>
       </dl>
-      <p className="mt-3 text-center text-xs leading-relaxed text-muted">{t('val.hold')}</p>
+      <p className="mt-6 w-full text-[16px] text-label">{t('val.hold')}</p>
       {!source && (
         <p role="alert" className="mt-2 text-sm text-alert">
           {t('reading.noData')}
         </p>
       )}
-      <div className="mt-4 flex w-full gap-2">
+      <div className="mt-6 flex w-full gap-3">
         <button
           type="button"
           onClick={finish}
-          className="h-12 flex-1 rounded-xl bg-panel-2 text-sm font-semibold transition hover:bg-line-strong"
+          className="btn btn-quiet flex-1"
         >
           {t('val.stop')}
         </button>
         <button
           type="button"
           onClick={onCancel}
-          className="h-12 rounded-xl px-5 text-sm text-label transition hover:text-fg"
+          className="link px-4"
         >
           {t('val.cancel')}
         </button>
@@ -351,12 +338,12 @@ function ReferenceForm({ draft, onSaved, onDiscard }: { draft: Draft; onSaved(id
   };
 
   return (
-    <section className="surface rounded-2xl p-5">
+    <section>
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold">{t('val.refTitle')}</h2>
+        <h2 className="section-title">{t('val.refTitle')}</h2>
         <Tag tone="signal">{draft.volunteerId}</Tag>
       </div>
-      <p className="mt-1 text-sm text-label">{t('val.refHint')}</p>
+      <p className="mt-1 text-label">{t('val.refHint')}</p>
       <div className="mt-4 space-y-3">
         <Field label={t('val.refHr')} value={form.hr} onChange={set('hr')} inputMode="numeric" placeholder="72" />
         <Field label={t('val.refSpo2')} value={form.spo2} onChange={set('spo2')} inputMode="numeric" placeholder="98" />
@@ -370,14 +357,14 @@ function ReferenceForm({ draft, onSaved, onDiscard }: { draft: Draft; onSaved(id
       <button
         type="button"
         onClick={save}
-        className="mt-5 h-14 w-full rounded-xl btn-primary text-base font-semibold text-brand-ink transition hover:btn-primary/90"
+        className="btn btn-primary mt-6 w-full"
       >
         {t('val.save')}
       </button>
       <button
         type="button"
         onClick={() => window.confirm(t('val.confirmDiscard')) && onDiscard()}
-        className="mt-2 h-11 w-full rounded-xl text-sm text-label transition hover:text-fg"
+        className="link mt-4 min-h-11"
       >
         {t('val.discard')}
       </button>
@@ -394,17 +381,17 @@ function SummaryCard({ session }: { session: ValidationSession }) {
     return (
       <li className="flex items-center gap-3 py-3">
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-medium">{label}</p>
-          <p className="font-mono text-xs text-label">
+          <p className="text-[17px] font-semibold">{label}</p>
+          <p className="tabular text-[15px] text-label">
             {t('val.ringVsRef', { ring: fmt(c.ring, digits), ref: fmt(c.reference, digits) })}
           </p>
         </div>
         <div className="text-right">
-          <p className="font-mono text-lg font-semibold">
-            {signed(c.diff)} <span className="text-xs text-label">{c.diff !== null ? unit : ''}</span>
+          <p className="tabular text-[22px] leading-tight font-bold">
+            {signed(c.diff)} <span className="text-[15px] font-medium text-label">{c.diff !== null ? unit : ''}</span>
           </p>
           {a && (
-            <p className={`text-[11px] ${a === 'within' ? 'text-signal' : 'text-amber'}`}>
+            <p className={`text-[15px] ${a === 'within' ? 'text-signal' : 'text-amber'}`}>
               {t(a === 'within' ? 'val.within' : 'val.outside', { tol: tolerance!, unit })}
             </p>
           )}
@@ -413,9 +400,9 @@ function SummaryCard({ session }: { session: ValidationSession }) {
     );
   };
   return (
-    <section className={`rounded-xl border bg-panel px-5 pt-4 pb-3 ${session.source === 'sim' ? 'border-amber/40' : 'border-signal/40'}`}>
+    <section>
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold">{t('val.summary')}</h2>
+        <h2 className="section-title">{t('val.summary')}</h2>
         <Tag tone={session.source === 'sim' ? 'amber' : 'signal'}>{session.volunteerId}</Tag>
       </div>
       <ul className="mt-1 divide-y divide-line">
@@ -423,9 +410,9 @@ function SummaryCard({ session }: { session: ValidationSession }) {
         {row('SpO₂', s.spo2, '%', 0, TOLERANCE.spo2)}
         {row(t('val.temp'), s.temp, '°C', 1, null)}
       </ul>
-      <p className="mt-1 text-xs text-label">{t('val.valid', { valid: s.validPct, n: s.samples })}</p>
-      {s.temp.diff !== null && <p className="mt-1 text-[11px] text-muted">{t('val.tempNote')}</p>}
-      {session.source === 'sim' && <p className="mt-1 text-[11px] text-amber">{t('val.simWarning')}</p>}
+      <p className="mt-1 text-[15px] text-label">{t('val.valid', { valid: s.validPct, n: s.samples })}</p>
+      {s.temp.diff !== null && <p className="mt-1 text-[15px] text-muted">{t('val.tempNote')}</p>}
+      {session.source === 'sim' && <p className="mt-1 text-[15px] text-amber">{t('val.simWarning')}</p>}
     </section>
   );
 }
@@ -441,31 +428,31 @@ function SessionRow({ session }: { session: ValidationSession }) {
 
   return (
     <li className="py-2">
-      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full items-center gap-2 py-1 text-left">
-        <span className="font-medium">{session.volunteerId}</span>
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex min-h-11 w-full cursor-pointer flex-wrap items-baseline gap-x-3 py-1 text-left">
+        <span className="text-[18px] font-semibold">{session.volunteerId}</span>
         {session.source === 'sim' && <Tag tone="amber">{t('link.sim')}</Tag>}
-        <span className="text-xs text-muted">
-          {date(session.startedAt)} · {time}
+        <span className="tabular text-[15px] text-muted">
+          {date(session.startedAt)}, {time}
         </span>
-        <span className="ml-auto font-mono text-xs text-label">
-          HR {signed(s.hr.diff)} · SpO₂ {signed(s.spo2.diff)}
+        <span className="tabular ml-auto text-[15px] text-label">
+          HR {signed(s.hr.diff)}, SpO₂ {signed(s.spo2.diff)}
         </span>
       </button>
       {open && (
-        <div className="mt-2 space-y-2">
+        <div className="mt-3 mb-4 space-y-4">
           <SummaryCard session={session} />
           <div className="flex gap-2">
             <button
               type="button"
               onClick={exportSamples}
-              className="h-10 flex-1 rounded-xl bg-panel-2 text-xs font-semibold transition hover:bg-line-strong"
+              className="btn btn-quiet btn-small"
             >
               {t('val.exportSamples')}
             </button>
             <button
               type="button"
               onClick={() => window.confirm(t('val.confirmDelete')) && db.validations.delete(session.id)}
-              className="h-10 rounded-xl border border-alert/50 px-4 text-xs font-semibold text-alert transition hover:bg-alert/10"
+              className="btn btn-quiet btn-small !text-alert"
             >
               {t('val.delete')}
             </button>

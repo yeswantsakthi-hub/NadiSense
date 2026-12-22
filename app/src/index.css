@@ -1,36 +1,29 @@
 @import "tailwindcss";
 
 /*
- * NadiSense "instrument" design: deep ink background, layered graphite surfaces with a faint top
- * highlight, red brand on black, and colour that always means something:
- *   red = brand / primary action, green = live & trusted, filled red with a warning sign = screening flag,
- *   amber = hold still / change, cyan = SpO₂, coral = heart, violet = rhythm, gold = temperature.
+ * NadiSense "smoked paper" design. The first pulse recorders scratched a white line into
+ * smoke-blackened paper, so the app is a white trace on true black and content sits straight on
+ * the page: no cards. Filled red means one of two things only: the main action, or a rhythm flag.
+ * Green = trusted, amber = hold still. Everything else is chalk or ash.
  */
 :root {
-  --bg: #050506;
-  --panel: #101113;
-  --panel-2: #16171a;
-  --panel-3: #1c1d21;
-  --line: rgba(255, 255, 255, 0.07);
-  --line-strong: rgba(255, 255, 255, 0.13);
-  --fg: #eef0f3;
-  --label: #9aa3b2;
-  --muted: #6b7380;
-  --brand: #f23a45;
-  --brand-2: #ff6b72;
+  --bg: #000000;
+  --panel: #1c1919;
+  --panel-2: #242020;
+  --panel-3: #332e2e;
+  --line: #2b2727;
+  --line-strong: #453f3f;
+  --fg: #f7f3f1;
+  --label: #b9b1af;
+  --muted: #928a88;
+  --brand: #ff4b55;
+  --brand-fill: #d3202d;
   --brand-ink: #ffffff;
-  --signal: #3ddc97;
-  --hr: #ff5d6c;
-  --spo2: #3ec6ff;
-  --temp: #ffb547;
-  --rhythm: #a78bfa;
-  --turmeric: #e8c25a;
-  --amber: #ffb020;
-  --alert: #ff4d5e;
-  --select: #6aa8ff;
-  --grid: rgba(255, 255, 255, 0.05);
-  --grid-strong: rgba(255, 255, 255, 0.1);
-  --band: rgba(255, 176, 32, 0.14);
+  --signal: #4bd391;
+  --amber: #f5b53d;
+  --alert: #ff5a63;
+  --select: #f7f3f1;
+  --trace: #f7f3f1;
   color-scheme: dark;
 }
 
@@ -45,112 +38,168 @@
   --color-muted: var(--muted);
   --color-label: var(--label);
   --color-brand: var(--brand);
-  --color-brand-2: var(--brand-2);
+  --color-brand-fill: var(--brand-fill);
   --color-brand-ink: var(--brand-ink);
   --color-signal: var(--signal);
-  --color-hr: var(--hr);
-  --color-spo2: var(--spo2);
-  --color-temp: var(--temp);
-  --color-rhythm: var(--rhythm);
-  --color-turmeric: var(--turmeric);
   --color-amber: var(--amber);
   --color-alert: var(--alert);
   --color-select: var(--select);
   --font-sans: "Anek Latin", "Anek Devanagari", "Anek Tamil", "Anek Telugu", "Anek Kannada", "Anek Malayalam",
     "Anek Bangla", ui-sans-serif, system-ui, sans-serif;
-  --radius-lg: 0.375rem;
-  --radius-xl: 0.5rem;
-  --radius-2xl: 0.625rem;
-  --radius-3xl: 0.75rem;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-mono: ui-monospace, "Cascadia Mono", "Roboto Mono", monospace;
 }
 
-html,
-body {
-  background: var(--bg);
-  color: var(--fg);
+@layer base {
+  html,
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    /* Lets the trace run to both screen edges without a sideways scrollbar. */
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 100dvh;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
+  }
 }
 
-body {
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: transparent;
-  min-height: 100dvh;
-}
+@layer components {
+  .page-title {
+    font-size: 2.25rem;
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
 
-:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
-  border-radius: 6px;
-}
+  .section-title {
+    font-size: 1.25rem;
+    line-height: 1.2;
+    font-weight: 650;
+  }
 
-/* Small secondary label: plain sentence case, easy to read. */
-.label {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--label);
+  /* Field labels and secondary names. */
+  .label {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--label);
+  }
+
+  /* Readings: narrow, heavy figures, so a number can be very large on a phone. */
+  .num {
+    font-stretch: 75%;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.015em;
+    line-height: 0.8;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.25rem 1.5rem;
+    border-radius: 999px;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .btn-primary {
+    background: var(--brand-fill);
+    color: var(--brand-ink);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #e32c39;
+  }
+  .btn-quiet {
+    background: var(--panel-2);
+    color: var(--fg);
+  }
+  .btn-quiet:hover:not(:disabled) {
+    background: var(--panel-3);
+  }
+  .btn-small {
+    min-height: 2.75rem;
+    padding-inline: 1.125rem;
+    font-size: 0.9375rem;
+  }
+
+  .link {
+    color: var(--label);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+  }
+  .link:hover {
+    color: var(--fg);
+    text-decoration-color: currentColor;
+  }
+
+  /* Runs from one screen edge to the other, whatever column it sits in. */
+  .bleed {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+  }
 }
 
 /* Letter-spacing breaks the joined letters of Indic scripts; keep it only for English. */
-html:not([lang="en"]) .label,
+html:not([lang="en"]) .page-title,
 html:not([lang="en"]) [class*="tracking-"]:not(.keep-tracking) {
   letter-spacing: normal;
 }
-
-/* Card: a flat panel with a hairline edge. No gradients, glows or shadows. */
-.surface {
-  background: var(--panel);
-  border: 1px solid var(--line);
+/* Indic vowel signs need more room between lines than Latin headings do. */
+html:not([lang="en"]) .page-title {
+  font-size: 1.875rem;
+  line-height: 1.25;
 }
 
-.btn-primary {
-  background: #dc2633;
-  color: var(--brand-ink);
-}
-.btn-primary:hover:not(:disabled) {
-  background: #e83541;
+/* Indic words run longer; keep one-word labels in narrow columns whole. */
+html:not([lang="en"]) .tight-label {
+  font-size: 0.6875rem;
 }
 
-.font-mono,
 .tabular {
   font-variant-numeric: tabular-nums;
 }
 
-@keyframes live-pulse {
-  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 currentColor; }
-  50% { opacity: 0.55; }
-}
-.live-dot {
-  animation: live-pulse 1.6s ease-in-out infinite;
-}
-
-@keyframes ping-ring {
-  0% { transform: scale(1); opacity: 0.5; }
-  100% { transform: scale(2.6); opacity: 0; }
-}
-.ping {
-  animation: ping-ring 1.6s ease-out infinite;
-}
-
 @keyframes screen-in {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 .screen-in {
-  animation: screen-in 0.22s ease-out both;
+  animation: screen-in 0.18s ease-out both;
 }
 
-@keyframes beat-pop {
-  0% { transform: scale(1); }
-  15% { transform: scale(1.22); }
-  100% { transform: scale(1); }
+/* The one set piece: the trace is drawn through the ring when sign-in or pairing opens. */
+@keyframes draw-trace {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
 }
-.beat-pop {
-  animation: beat-pop 0.55s ease-out;
+.draw-trace {
+  stroke-dasharray: 1;
+  animation: draw-trace 1.8s cubic-bezier(0.45, 0, 0.3, 1) both;
 }
 
 @keyframes breathe {
-  0%, 100% { opacity: 0.5; }
+  0%, 100% { opacity: 0.35; }
   50% { opacity: 1; }
 }
 .breathe {

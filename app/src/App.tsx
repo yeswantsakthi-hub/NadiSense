@@ -20,8 +20,6 @@ import { ShareView } from './screens/ShareView';
 import { SignIn } from './screens/SignIn';
 import { Validation } from './screens/Validation';
 import { useSensorStore } from './store/sensorStore';
-import { clockTime } from './lib/format';
-import { useNow } from './lib/useNow';
 
 // Chart-heavy screens load on demand so the live screens open fast.
 const Accuracy = lazy(() => import('./screens/Accuracy').then((m) => ({ default: m.Accuracy })));
@@ -122,11 +120,11 @@ function MainApp() {
         <div className="flex min-h-dvh flex-col">
           <AppHeader route={route} />
           {/* The live screen uses the full width; other screens sit in a readable column. */}
-          <main key={route} className="screen-in mx-auto w-full max-w-[1280px] flex-1 px-4 pt-5 pb-28 lg:px-6 lg:pt-6 lg:pb-10">
+          <main key={route} className="screen-in mx-auto w-full max-w-[1120px] flex-1 px-5 pt-5 pb-32 lg:px-8 lg:pt-8 lg:pb-16">
             {route === '/dashboard' ? (
               SCREENS[route]()
             ) : (
-              <div className="mx-auto max-w-3xl">
+              <div className="max-w-2xl">
                 <PageTitle route={route} />
                 {SCREENS[route]()}
               </div>
@@ -152,20 +150,19 @@ function PageTitle({ route }: { route: Route }) {
   const { t } = useI18n();
   const key = TITLES[route];
   if (!key) return null;
-  return <h1 className="mb-4 text-[28px] leading-tight font-semibold tracking-[-0.02em]">{t(key)}</h1>;
+  return <h1 className="page-title mb-6">{t(key)}</h1>;
 }
 
 function AppHeader({ route }: { route: Route }) {
   const { t } = useI18n();
-  const now = useNow();
   return (
-    <header className="sticky top-0 z-20 -mx-0 border-b border-line bg-bg/75 backdrop-blur-xl">
-      <div className="flex h-14 items-center gap-6 px-4 lg:h-16 lg:px-6">
+    <header className="sticky top-0 z-20 bg-bg">
+      <div className="mx-auto flex h-16 max-w-[1120px] items-center gap-10 px-5 lg:px-8">
         <a href="#/dashboard" aria-label="NadiSense" className="shrink-0">
           <Wordmark />
         </a>
         <nav aria-label={t('nav.main')} className="hidden lg:block">
-          <ul className="flex gap-1">
+          <ul className="flex gap-7">
             {NAV.map(({ route: r, label }) => {
               const active = isActive(r, route);
               return (
@@ -173,9 +170,7 @@ function AppHeader({ route }: { route: Route }) {
                   <a
                     href={`#${r}`}
                     aria-current={active ? 'page' : undefined}
-                    className={`rounded-lg px-3 py-2 text-[13.5px] font-medium transition-colors ${
-                      active ? 'bg-white/[0.06] text-fg' : 'text-label hover:text-fg'
-                    }`}
+                    className={`flex min-h-11 items-center text-[17px] ${active ? 'font-semibold text-fg' : 'text-muted hover:text-fg'}`}
                   >
                     {t(label)}
                   </a>
@@ -186,7 +181,6 @@ function AppHeader({ route }: { route: Route }) {
         </nav>
         <div className="ml-auto flex items-center gap-3">
           <LinkChip />
-          <time className="hidden font-mono text-[12px] text-muted sm:inline">{clockTime(now)}</time>
         </div>
       </div>
     </header>
@@ -201,13 +195,13 @@ const TAB_ICON: Record<string, (p: { className?: string }) => ReactNode> = {
   '/settings': GearIcon,
 };
 
-/** Phone navigation: standard bottom bar; the active tab is red. */
+/** Phone navigation: standard bottom bar; the the active tab is chalk, the rest ash. */
 function TabBar({ route }: { route: Route }) {
   const { t } = useI18n();
   return (
     <nav
       aria-label={t('nav.main')}
-      className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-[#0a0a0b]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       <ul className="mx-auto flex max-w-xl">
         {NAV.map(({ route: r, label }) => {
@@ -218,11 +212,11 @@ function TabBar({ route }: { route: Route }) {
               <a
                 href={`#${r}`}
                 aria-current={active ? 'page' : undefined}
-                className={`flex h-16 flex-col items-center justify-center gap-1 px-0.5 text-center text-[11px] leading-tight font-medium transition-colors [overflow-wrap:anywhere] ${
-                  active ? 'text-brand' : 'text-muted hover:text-label'
+                className={`flex h-16 flex-col items-center justify-center gap-1 px-0.5 tight-label text-center text-[13px] leading-tight font-medium [overflow-wrap:anywhere] ${
+                  active ? 'text-fg' : 'text-muted hover:text-label'
                 }`}
               >
-                <Icon className="size-[22px]" />
+                <Icon className={`size-6 ${active ? 'text-brand' : ''}`} />
                 {t(label)}
               </a>
             </li>

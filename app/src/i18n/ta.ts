@@ -59,8 +59,6 @@ export const ta: Messages = {
   'vital.spo2': 'SpO₂',
   'vital.temp': 'தோல் வெப்பம்',
 
-  'tag.demo': 'டெமோ',
-  'tag.ring': 'மோதிரம்',
 
   'log.title': 'நிகழ்வுப் பதிவு',
   'log.empty': 'இன்னும் நிகழ்வுகள் இல்லை.',
@@ -73,8 +71,6 @@ export const ta: Messages = {
   'ev.disconnected': 'இணைப்பு துண்டிக்கப்பட்டது',
   'ev.scenario': 'டெமோ சூழ்நிலை {scenario} ஆக மாற்றப்பட்டது',
 
-  'session.title': 'அமர்வு',
-  'session.streamed': 'ஒளிபரப்பானது',
 
 
   'ecg.title': 'ECG சோதனை',
@@ -178,8 +174,6 @@ export const ta: Messages = {
   'ev.reconnected': 'மீண்டும் இணைக்கப்பட்டது',
   'reading.noData': 'மோதிரத்துக்காகக் காத்திருக்கிறது…',
   'vital.rhythm': 'தாளம்',
-  'session.packets': 'பாக்கெட்டுகள்',
-  'session.lastPacket': 'கடைசி பாக்கெட்',
 
   'app.disclaimer': 'NadiSense ஒரு பரிசோதனை முன்மாதிரி, மருத்துவ சாதனம் அல்ல.',
   'rhythm.tagRegular': 'சீரானது',
@@ -251,7 +245,6 @@ export const ta: Messages = {
   'pair.step3': 'மோதிரத்தைத் தொலைபேசி அருகே வைக்கவும்',
   'pair.step3Hint': 'இணைக்கும்போது சுமார் ஒரு மீட்டருக்குள்.',
   'pair.retry': 'மீண்டும் முயல்',
-  'pair.or': 'அல்லது',
   'pair.tryDemo': 'மோதிரம் இல்லாமல் டெமோவை முயலுங்கள்',
   'pair.demoHint': 'மோதிரத்தின் அதே வடிவத்தில் யதார்த்தமான உருவகப்படுத்திய அளவீடுகள்.',
   'pair.fixNotFound': 'மோதிரம் சார்ஜ் ஆகி இயங்குகிறதா பாருங்கள், பின் மீண்டும் முயல் என்பதைத் தட்டி “NadiSense”-ஐத் தேர்ந்தெடுங்கள்.',
@@ -277,8 +270,6 @@ export const ta: Messages = {
   'c.hold': 'அசையாமல் இருங்கள்',
   'c.place': 'மோதிரம் அணியுங்கள்',
   'c.noData': 'தரவு இல்லை',
-  'c.flag': 'சீரற்றதாக இருக்கலாம்',
-  'c.titleLive': 'இதயத் துடிப்பு {hr} bpm — அளவீடு நம்பகமானது',
   'c.titleHold': 'அசைவு கண்டறியப்பட்டது — அளவீடு நிறுத்தம்',
   'c.titlePlace': 'மோதிரம் விரலில் இல்லை',
   'c.titleNoData': 'மோதிரத்திலிருந்து தரவு இல்லை',
@@ -293,19 +284,13 @@ export const ta: Messages = {
   'c.bFlag1': 'திரையிடல் மட்டும் — இது நோயறிதல் அல்ல',
   'c.bFlag2': 'அமைதியாக அமர்ந்து மீண்டும் செய்து, மருத்துவரை அணுகுங்கள்',
   'c.chart': 'நேரலை நாடி — மோதிரத்தின் துடிப்பு நேரம்',
-  'c.clean': 'சுத்தம்',
-  'c.moving': 'அசைவு',
-  'c.nominal': 'அளவீடு நம்பகமானது',
   'c.base': 'அடிப்படை {v}',
   'c.analysis': 'தாள பகுப்பாய்வு',
-  'c.method': 'RMSSD · pNN50 · 2 நிமிடம்',
   'c.validation': 'சரிபார்ப்பு',
   'c.noValidation': 'சரிபார்ப்பு அமர்வு இல்லை — தொடங்குங்கள்',
   'c.lastVal': 'கடைசி: {id} · HR வேறுபாடு {hr} · SpO₂ வேறுபாடு {spo2}',
   'c.rule': 'எல்லை',
-  'c.screening': 'திரையிடல்',
   'home.measuring': 'அளவிடுகிறது',
-  'pulse.now': 'இப்போது',
   'status.aria': 'அளவீட்டு நிலை',
 
   'acc.title': 'துல்லிய அறிக்கை',
@@ -369,7 +354,6 @@ export const ta: Messages = {
   'history.trendRhythm': 'தாளம் · RMSSD ms',
   'history.flaggedDot': 'சிவப்புப் புள்ளி: அந்த அமர்வின் தாளச் சோதனையில் சீரற்ற தாளம் இருக்கலாம் எனக் காட்டியது.',
 
-  'p.gate': 'அளவீட்டு வாயில்',
 
   'diag.title': 'மோதிர நிலை',
   'diag.checks': 'தரவுச் சோதனைகள்',

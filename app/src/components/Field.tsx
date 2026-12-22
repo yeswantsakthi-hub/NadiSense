@@ -7,12 +7,12 @@ interface FieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'onChan
   hint?: string;
 }
 
-/** Labelled console-style text input. */
+/** Labelled text input. */
 export function Field({ label, value, onChange, hint, className = '', ...input }: FieldProps) {
   const id = useId();
   return (
     <div className={className}>
-      <label htmlFor={id} className="label mb-1 block">
+      <label htmlFor={id} className="label mb-1.5 block">
         {label}
       </label>
       <input
@@ -20,11 +20,11 @@ export function Field({ label, value, onChange, hint, className = '', ...input }
         value={value}
         onChange={(e) => onChange(e.target.value)}
         aria-describedby={hint ? `${id}-hint` : undefined}
-        className="h-12 w-full rounded-xl border border-line-strong bg-black/30 px-3.5 text-[15px] text-fg transition-colors placeholder:text-muted focus:border-brand/70 focus:bg-black/40 focus:outline-none"
+        className="h-13 w-full rounded-lg border-2 border-transparent bg-panel-2 px-4 text-[17px] text-fg placeholder:text-muted focus:border-fg focus:outline-none"
         {...input}
       />
       {hint && (
-        <p id={`${id}-hint`} className="mt-1 text-[11px] text-muted">
+        <p id={`${id}-hint`} className="mt-1.5 text-[15px] text-muted">
           {hint}
         </p>
       )}
@@ -62,11 +62,11 @@ export function Toggle({
         htmlFor={id}
         aria-hidden
         className={`relative mt-0.5 h-6 w-11 shrink-0 cursor-pointer rounded-full border transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-select ${
-          checked ? 'border-brand bg-brand' : 'border-line-strong bg-bg'
+          checked ? 'border-fg bg-fg' : 'border-line-strong bg-bg'
         }`}
       >
         <span
-          className={`absolute top-0.5 size-[18px] rounded-full bg-fg transition-transform ${checked ? 'translate-x-[22px]' : 'translate-x-0.5'}`}
+          className={`absolute top-0.5 size-[18px] rounded-full transition-transform ${checked ? 'bg-black' : 'bg-fg'} ${checked ? 'translate-x-[22px]' : 'translate-x-0.5'}`}
         />
       </label>
       <div className="min-w-0 flex-1">
@@ -74,7 +74,7 @@ export function Toggle({
           {title}
           {aside}
         </label>
-        <p id={`${id}-hint`} className="mt-0.5 text-xs text-label">
+        <p id={`${id}-hint`} className="mt-0.5 text-[15px] text-label">
           {hint}
         </p>
       </div>

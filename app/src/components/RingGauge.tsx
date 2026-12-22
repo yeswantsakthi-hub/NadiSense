@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 
 interface Props {
   /** 0–1, or null for an empty track. */
@@ -15,8 +15,7 @@ interface Props {
 }
 
 /** Circular progress gauge with content in the middle. */
-export function RingGauge({ value, color = '--signal', size = 120, stroke = 10, sweep = 360, children, label, className = '' }: Props) {
-  const gradientId = useId();
+export function RingGauge({ value, color = '--fg', size = 120, stroke = 10, sweep = 360, children, label, className = '' }: Props) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const track = (c * sweep) / 360;
@@ -32,12 +31,6 @@ export function RingGauge({ value, color = '--signal', size = 120, stroke = 10, 
       style={{ width: size, height: size }}
     >
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="absolute inset-0" aria-hidden>
-        <defs>
-          <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor={`var(${color})`} stopOpacity="0.55" />
-            <stop offset="1" stopColor={`var(${color})`} />
-          </linearGradient>
-        </defs>
         <g transform={`rotate(${rotate} ${size / 2} ${size / 2})`}>
           <circle
             cx={size / 2}
@@ -55,7 +48,7 @@ export function RingGauge({ value, color = '--signal', size = 120, stroke = 10, 
               cy={size / 2}
               r={r}
               fill="none"
-              stroke={`url(#${gradientId})`}
+              stroke={`var(${color})`}
               strokeWidth={stroke}
               strokeLinecap="round"
               strokeDasharray={`${track * v} ${c}`}

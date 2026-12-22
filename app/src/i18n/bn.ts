@@ -59,8 +59,6 @@ export const bn: Messages = {
   'vital.spo2': 'SpO₂',
   'vital.temp': 'ত্বকের তাপ',
 
-  'tag.demo': 'ডেমো',
-  'tag.ring': 'আংটি',
 
   'log.title': 'ইভেন্ট লগ',
   'log.empty': 'এখনও কোনো ইভেন্ট নেই।',
@@ -73,8 +71,6 @@ export const bn: Messages = {
   'ev.disconnected': 'সংযোগ বিচ্ছিন্ন',
   'ev.scenario': 'ডেমো পরিস্থিতি বদলে {scenario} করা হয়েছে',
 
-  'session.title': 'সেশন',
-  'session.streamed': 'স্ট্রিম হয়েছে',
 
 
   'ecg.title': 'ECG পরীক্ষা',
@@ -178,8 +174,6 @@ export const bn: Messages = {
   'ev.reconnected': 'আবার সংযুক্ত',
   'reading.noData': 'আংটির অপেক্ষায়…',
   'vital.rhythm': 'ছন্দ',
-  'session.packets': 'প্যাকেট',
-  'session.lastPacket': 'শেষ প্যাকেট',
 
   'app.disclaimer': 'NadiSense একটি স্ক্রিনিং প্রোটোটাইপ, চিকিৎসা যন্ত্র নয়।',
   'rhythm.tagRegular': 'নিয়মিত',
@@ -251,7 +245,6 @@ export const bn: Messages = {
   'pair.step3': 'আংটি ফোনের কাছে রাখুন',
   'pair.step3Hint': 'যুক্ত করার সময় প্রায় এক মিটারের মধ্যে।',
   'pair.retry': 'আবার চেষ্টা করুন',
-  'pair.or': 'অথবা',
   'pair.tryDemo': 'আংটি ছাড়া ডেমো চেষ্টা করুন',
   'pair.demoHint': 'আংটির একই ফরম্যাটে বাস্তবসম্মত সিমুলেটেড রিডিং।',
   'pair.fixNotFound': 'আংটি চার্জ আছে ও চালু কিনা দেখুন, তারপর আবার চেষ্টা করুন চেপে “NadiSense” বেছে নিন।',
@@ -277,8 +270,6 @@ export const bn: Messages = {
   'c.hold': 'স্থির থাকুন',
   'c.place': 'আংটি পরুন',
   'c.noData': 'ডেটা নেই',
-  'c.flag': 'সম্ভাব্য অনিয়মিত',
-  'c.titleLive': 'হৃদস্পন্দন {hr} bpm — রিডিং নির্ভরযোগ্য',
   'c.titleHold': 'নড়াচড়া ধরা পড়েছে — রিডিং থেমেছে',
   'c.titlePlace': 'আংটি আঙুলে নেই',
   'c.titleNoData': 'আংটি থেকে ডেটা নেই',
@@ -293,19 +284,13 @@ export const bn: Messages = {
   'c.bFlag1': 'শুধু স্ক্রিনিং — এটি রোগনির্ণয় নয়',
   'c.bFlag2': 'স্থির বসে আবার করুন, তারপর চিকিৎসকের পরামর্শ নিন',
   'c.chart': 'লাইভ নাড়ি — আংটি থেকে স্পন্দনের সময়',
-  'c.clean': 'পরিষ্কার',
-  'c.moving': 'নড়াচড়া',
-  'c.nominal': 'রিডিং নির্ভরযোগ্য',
   'c.base': 'ভিত্তি {v}',
   'c.analysis': 'ছন্দ বিশ্লেষণ',
-  'c.method': 'RMSSD · pNN50 · 2 মিনিট',
   'c.validation': 'যাচাই',
   'c.noValidation': 'কোনো যাচাই সেশন নেই — শুরু করুন',
   'c.lastVal': 'শেষ: {id} · HR পার্থক্য {hr} · SpO₂ পার্থক্য {spo2}',
   'c.rule': 'সীমা',
-  'c.screening': 'স্ক্রিনিং',
   'home.measuring': 'মাপা হচ্ছে',
-  'pulse.now': 'এখন',
   'status.aria': 'রিডিং অবস্থা',
 
   'acc.title': 'নির্ভুলতা রিপোর্ট',
@@ -369,7 +354,6 @@ export const bn: Messages = {
   'history.trendRhythm': 'ছন্দ · RMSSD ms',
   'history.flaggedDot': 'লাল বিন্দু: সেই সেশনের ছন্দ পরীক্ষায় সম্ভাব্য অনিয়মিত ছন্দ দেখা গেছে।',
 
-  'p.gate': 'রিডিং গেট',
 
   'diag.title': 'আংটির অবস্থা',
   'diag.checks': 'ডেটা পরীক্ষা',

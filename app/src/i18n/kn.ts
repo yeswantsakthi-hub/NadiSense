@@ -59,8 +59,6 @@ export const kn: Messages = {
   'vital.spo2': 'SpO₂',
   'vital.temp': 'ಚರ್ಮದ ತಾಪ',
 
-  'tag.demo': 'ಡೆಮೊ',
-  'tag.ring': 'ಉಂಗುರ',
 
   'log.title': 'ಘಟನಾ ದಾಖಲೆ',
   'log.empty': 'ಇನ್ನೂ ಘಟನೆಗಳಿಲ್ಲ.',
@@ -73,8 +71,6 @@ export const kn: Messages = {
   'ev.disconnected': 'ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಿದೆ',
   'ev.scenario': 'ಡೆಮೊ ಸನ್ನಿವೇಶವನ್ನು {scenario} ಗೆ ಬದಲಿಸಲಾಗಿದೆ',
 
-  'session.title': 'ಸೆಷನ್',
-  'session.streamed': 'ಪ್ರಸಾರವಾಗಿದೆ',
 
 
   'ecg.title': 'ECG ಪರೀಕ್ಷೆ',
@@ -178,8 +174,6 @@ export const kn: Messages = {
   'ev.reconnected': 'ಮತ್ತೆ ಸಂಪರ್ಕಗೊಂಡಿದೆ',
   'reading.noData': 'ಉಂಗುರಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದೆ…',
   'vital.rhythm': 'ಲಯ',
-  'session.packets': 'ಪ್ಯಾಕೆಟ್‌ಗಳು',
-  'session.lastPacket': 'ಕೊನೆಯ ಪ್ಯಾಕೆಟ್',
 
   'app.disclaimer': 'NadiSense ಒಂದು ಸ್ಕ್ರೀನಿಂಗ್ ಮಾದರಿ, ವೈದ್ಯಕೀಯ ಸಾಧನವಲ್ಲ.',
   'rhythm.tagRegular': 'ನಿಯಮಿತ',
@@ -251,7 +245,6 @@ export const kn: Messages = {
   'pair.step3': 'ಉಂಗುರವನ್ನು ಫೋನ್ ಹತ್ತಿರ ಇಡಿ',
   'pair.step3Hint': 'ಜೋಡಿಸುವಾಗ ಸುಮಾರು ಒಂದು ಮೀಟರ್ ಒಳಗೆ.',
   'pair.retry': 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
-  'pair.or': 'ಅಥವಾ',
   'pair.tryDemo': 'ಉಂಗುರವಿಲ್ಲದೆ ಡೆಮೊ ಪ್ರಯತ್ನಿಸಿ',
   'pair.demoHint': 'ಉಂಗುರದ ಅದೇ ಸ್ವರೂಪದಲ್ಲಿ ವಾಸ್ತವಿಕ ಸಿಮ್ಯುಲೇಟೆಡ್ ರೀಡಿಂಗ್‌ಗಳು.',
   'pair.fixNotFound': 'ಉಂಗುರ ಚಾರ್ಜ್ ಆಗಿ ಆನ್ ಆಗಿದೆಯೇ ನೋಡಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಒತ್ತಿ “NadiSense” ಆಯ್ಕೆಮಾಡಿ.',
@@ -277,8 +270,6 @@ export const kn: Messages = {
   'c.hold': 'ಅಲುಗಾಡಬೇಡಿ',
   'c.place': 'ಉಂಗುರ ಧರಿಸಿ',
   'c.noData': 'ಡೇಟಾ ಇಲ್ಲ',
-  'c.flag': 'ಅನಿಯಮಿತವಾಗಿರಬಹುದು',
-  'c.titleLive': 'ಹೃದಯ ಬಡಿತ {hr} bpm — ಓದುವಿಕೆ ವಿಶ್ವಾಸಾರ್ಹ',
   'c.titleHold': 'ಚಲನೆ ಪತ್ತೆ — ಓದುವಿಕೆ ನಿಲ್ಲಿಸಲಾಗಿದೆ',
   'c.titlePlace': 'ಉಂಗುರ ಬೆರಳಿನಲ್ಲಿಲ್ಲ',
   'c.titleNoData': 'ಉಂಗುರದಿಂದ ಡೇಟಾ ಇಲ್ಲ',
@@ -293,19 +284,13 @@ export const kn: Messages = {
   'c.bFlag1': 'ಸ್ಕ್ರೀನಿಂಗ್ ಮಾತ್ರ — ಇದು ರೋಗನಿರ್ಣಯವಲ್ಲ',
   'c.bFlag2': 'ಸ್ಥಿರವಾಗಿ ಕುಳಿತು ಮತ್ತೆ ಮಾಡಿ, ನಂತರ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ',
   'c.chart': 'ಲೈವ್ ನಾಡಿ — ಉಂಗುರದಿಂದ ಬಡಿತ ಸಮಯ',
-  'c.clean': 'ಸ್ವಚ್ಛ',
-  'c.moving': 'ಚಲನೆ',
-  'c.nominal': 'ಓದುವಿಕೆ ವಿಶ್ವಾಸಾರ್ಹ',
   'c.base': 'ಆಧಾರ {v}',
   'c.analysis': 'ಲಯ ವಿಶ್ಲೇಷಣೆ',
-  'c.method': 'RMSSD · pNN50 · 2 ನಿಮಿಷ',
   'c.validation': 'ಮೌಲ್ಯೀಕರಣ',
   'c.noValidation': 'ಮೌಲ್ಯೀಕರಣ ಅವಧಿ ಇಲ್ಲ — ಪ್ರಾರಂಭಿಸಿ',
   'c.lastVal': 'ಕೊನೆಯದು: {id} · HR ವ್ಯತ್ಯಾಸ {hr} · SpO₂ ವ್ಯತ್ಯಾಸ {spo2}',
   'c.rule': 'ಮಿತಿ',
-  'c.screening': 'ಸ್ಕ್ರೀನಿಂಗ್',
   'home.measuring': 'ಅಳೆಯುತ್ತಿದೆ',
-  'pulse.now': 'ಈಗ',
   'status.aria': 'ಓದುವಿಕೆ ಸ್ಥಿತಿ',
 
   'acc.title': 'ನಿಖರತೆ ವರದಿ',
@@ -369,7 +354,6 @@ export const kn: Messages = {
   'history.trendRhythm': 'ಲಯ · RMSSD ms',
   'history.flaggedDot': 'ಕೆಂಪು ಚುಕ್ಕೆ: ಆ ಅವಧಿಯ ಲಯ ಪರಿಶೀಲನೆ ಅನಿಯಮಿತ ಲಯ ಇರಬಹುದೆಂದು ತೋರಿಸಿತು.',
 
-  'p.gate': 'ಓದುವಿಕೆ ಗೇಟ್',
 
   'diag.title': 'ಉಂಗುರದ ಸ್ಥಿತಿ',
   'diag.checks': 'ಡೇಟಾ ಪರಿಶೀಲನೆ',
