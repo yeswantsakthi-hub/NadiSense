@@ -1,10 +1,13 @@
 import { useState, type FormEvent } from 'react';
 import { MIN_PASSWORD, validateSignUp } from '../auth/authErrors';
 import { useAuthStore } from '../auth/authStore';
+import { firebaseConfigured } from '../auth/config';
 import { Field } from '../components/Field';
 import { Masthead } from '../components/Masthead';
 import { Notice, Panel } from '../components/Panel';
 import { useI18n, type MessageKey } from '../i18n';
+import { navigate } from '../lib/route';
+import { useSensorStore } from '../store/sensorStore';
 
 type Mode = 'signIn' | 'signUp' | 'reset';
 
@@ -51,17 +54,23 @@ export function SignIn() {
     // On sign-in / sign-up success the auth listener moves the app on.
   };
 
+  const skip = () => {
+    continueAsGuest();
+    navigate(useSensorStore.getState().source ? '/dashboard' : '/connect');
+  };
+
   const title = mode === 'signIn' ? t('auth.signIn') : mode === 'signUp' ? t('auth.createAccount') : t('auth.resetPassword');
   const submitLabel = mode === 'reset' ? t('auth.sendResetLink') : title;
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-lg flex-col px-5 pb-10">
-      <Masthead />
+      <Masthead picture={false} title={title} />
+      <p className="mt-2 text-label">{t('cloud.guest')}</p>
 
-      {status === 'unconfigured' ? (
+      {!firebaseConfigured ? (
         <Panel label={t('auth.notConfiguredTitle')} className="mt-10">
           <p className="text-label">{t('auth.notConfiguredBody')}</p>
-          <button type="button" onClick={continueAsGuest} className="btn btn-primary mt-5 w-full">
+          <button type="button" onClick={skip} className="btn btn-primary mt-5 w-full">
             {t('auth.continueWithout')}
           </button>
         </Panel>
@@ -71,14 +80,7 @@ export function SignIn() {
         </p>
       ) : (
         <>
-          <section className="mt-8">
-            <button type="button" onClick={continueAsGuest} className="btn btn-quiet w-full">
-              {t('auth.useWithout')}
-            </button>
-            <p className="mt-3 text-[15px] text-muted">{t('auth.useWithoutHint')}</p>
-          </section>
-
-          <Panel label={title} className="mt-10">
+          <section className="mt-7">
           <form onSubmit={submit} noValidate className="space-y-4">
             {mode === 'signUp' && (
               <Field label={t('auth.name')} value={name} onChange={setName} autoComplete="name" required />
@@ -136,11 +138,16 @@ export function SignIn() {
               {mode === 'reset' && <LinkButton onClick={() => switchMode('signIn')}>{t('auth.back')}</LinkButton>}
             </div>
             <p className="mt-4 text-[15px] text-muted">{t('auth.privacy')}</p>
-          </Panel>
+          </section>
         </>
       )}
 
-      <p className="mt-auto pt-10 text-[15px] text-muted">{t('app.disclaimer')}</p>
+      <footer className="mt-auto pt-10">
+        <button type="button" onClick={skip} className="btn btn-quiet w-full">
+          {t('auth.useWithout')}
+        </button>
+        <p className="mt-3 text-[15px] text-muted">{t('auth.useWithoutHint')}</p>
+      </footer>
     </div>
   );
 }

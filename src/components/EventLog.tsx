@@ -25,7 +25,7 @@ export function EventLog() {
       {events.length === 0 ? (
         <p className="text-label">{t('log.empty')}</p>
       ) : (
-        <ol className="max-h-80 space-y-2.5 overflow-y-auto">
+        <ol className="space-y-2.5">
           {events.map((e) => (
             <li key={e.id} className="flex items-baseline gap-3 text-[16px]">
               <time className="tabular shrink-0 text-[15px] text-muted">{clockTime(e.at)}</time>

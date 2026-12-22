@@ -1,30 +1,34 @@
 @import "tailwindcss";
 
 /*
- * NadiSense "smoked paper" design. The first pulse recorders scratched a white line into
- * smoke-blackened paper, so the app is a white trace on true black and content sits straight on
- * the page: no cards. Filled red means one of two things only: the main action, or a rhythm flag.
- * Green = trusted, amber = hold still. Everything else is chalk or ash.
+ * NadiSense "palm leaf" design. Knowledge of the nadi was written on palm leaves in ink, and a
+ * vaidya reads the pulse with three fingers. So: ink on leaf-gold, the live pulse written on a
+ * leaf strip, and three fingertips that stand for the three reading checks.
+ * Filled red means one of two things only: the main action, or a rhythm flag.
  */
 :root {
-  --bg: #000000;
-  --panel: #1c1919;
-  --panel-2: #242020;
-  --panel-3: #332e2e;
-  --line: #2b2727;
-  --line-strong: #453f3f;
-  --fg: #f7f3f1;
-  --label: #b9b1af;
-  --muted: #928a88;
-  --brand: #ff4b55;
-  --brand-fill: #d3202d;
+  --bg: #ecdcb2;
+  --panel: #e5d2a1;
+  --panel-2: #f8eecf;
+  --panel-3: #d8c08a;
+  --leaf: #d9be83;
+  --line: #cfb780;
+  --line-strong: #a88f5a;
+  --fg: #23160c;
+  --label: #54402a;
+  --muted: #644e34;
+  --brand: #96101f;
+  --brand-fill: #96101f;
   --brand-ink: #ffffff;
-  --signal: #4bd391;
-  --amber: #f5b53d;
-  --alert: #ff5a63;
-  --select: #f7f3f1;
-  --trace: #f7f3f1;
-  color-scheme: dark;
+  --signal: #17563a;
+  --amber: #7b3f00;
+  --alert: #a30f1f;
+  --select: #23160c;
+  --trace: #23160c;
+  --alta: #8d1220;
+  --skin: #96613f;
+  --cord: #5b3b1c;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -44,6 +48,7 @@
   --color-amber: var(--amber);
   --color-alert: var(--alert);
   --color-select: var(--select);
+  --color-cord: var(--cord);
   --font-sans: "Anek Latin", "Anek Devanagari", "Anek Tamil", "Anek Telugu", "Anek Kannada", "Anek Malayalam",
     "Anek Bangla", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "Cascadia Mono", "Roboto Mono", monospace;
@@ -95,13 +100,43 @@
     color: var(--label);
   }
 
-  /* Readings: narrow, heavy figures, so a number can be very large on a phone. */
+  /* Readings: a bold Indian display face, used for figures and the name only. */
   .num {
-    font-stretch: 75%;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.015em;
-    line-height: 0.8;
+    font-family: "Rozha One", var(--font-sans);
+    font-weight: 400;
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 0.75;
+  }
+
+  .num-empty {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    color: var(--line-strong);
+  }
+
+  .wordmark {
+    font-family: "Rozha One", var(--font-sans);
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--fg);
+  }
+
+  /* A strip of palm leaf: long fibres, ends worn round. */
+  .leaf {
+    background:
+      repeating-linear-gradient(181deg, transparent 0 7px, rgb(84 52 14 / 0.07) 7px 8px),
+      var(--leaf);
+    border-radius: 14px / 46%;
+  }
+  .leaf-hole {
+    position: absolute;
+    top: 50%;
+    width: 15px;
+    height: 15px;
+    margin-top: -7.5px;
+    border-radius: 50%;
+    background: var(--bg);
+    box-shadow: inset 0 0 0 2px rgb(60 36 10 / 0.4);
   }
 
   .btn {
@@ -110,7 +145,7 @@
     justify-content: center;
     min-height: 3.25rem;
     padding: 0.25rem 1.5rem;
-    border-radius: 999px;
+    border-radius: 10px;
     font-size: 1.0625rem;
     font-weight: 600;
     text-align: center;
@@ -126,14 +161,14 @@
     color: var(--brand-ink);
   }
   .btn-primary:hover:not(:disabled) {
-    background: #e32c39;
+    background: #7c0b18;
   }
   .btn-quiet {
     background: var(--panel-2);
     color: var(--fg);
   }
   .btn-quiet:hover:not(:disabled) {
-    background: var(--panel-3);
+    background: #fff8e2;
   }
   .btn-small {
     min-height: 2.75rem;
@@ -188,7 +223,19 @@ html:not([lang="en"]) .tight-label {
   animation: screen-in 0.18s ease-out both;
 }
 
-/* The one set piece: the trace is drawn through the ring when sign-in or pairing opens. */
+/* A finger comes down when its check passes, and gives a little with every beat. */
+.finger {
+  transition: transform 0.35s cubic-bezier(0.3, 0.9, 0.4, 1);
+}
+@keyframes finger-press {
+  0%, 100% { transform: none; }
+  25% { transform: translateY(-4px); }
+}
+.finger-press {
+  animation: finger-press 0.42s ease-out;
+}
+
+/* The pulse is written across the leaf when the welcome screen opens. */
 @keyframes draw-trace {
   from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }

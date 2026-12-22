@@ -1,4 +1,4 @@
-export type Route = '/signin' | '/connect' | '/dashboard' | '/validate' | '/accuracy' | '/diagnostics' | '/ecg' | '/nadi' | '/history' | '/report' | '/settings';
+export type Route = '/signin' | '/connect' | '/dashboard' | '/details' | '/ring' | '/language' | '/account' | '/validate' | '/accuracy' | '/diagnostics' | '/ecg' | '/nadi' | '/history' | '/report' | '/settings';
 
 export function navigate(route: Route): void {
   window.location.hash = route;

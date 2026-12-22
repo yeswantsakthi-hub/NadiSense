@@ -25,10 +25,10 @@ export function BeatStrip({ label, windowMs = 6000, className = '', colorVar = '
 
     const css = getComputedStyle(document.documentElement);
     const color = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
-    const trace = color(colorVar, '#f7f3f1');
-    const warn = color('--amber', '#e8b44c');
-    const tick = color('--line-strong', '#453f3f');
-    const head = color('--brand-fill', '#d3202d');
+    const trace = color(colorVar, '#23160c');
+    const warn = color('--amber', '#7b3f00');
+    const tick = color('--line-strong', '#a88f5a');
+    const head = color('--brand-fill', '#96101f');
 
     const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
     let width = 0;
@@ -58,9 +58,9 @@ export function BeatStrip({ label, windowMs = 6000, className = '', colorVar = '
       ctx.clearRect(0, 0, width, height);
       if (!width) return;
       // The needle stops short of the edge, so a scrollbar or rounded screen corner never hides it.
-      const end = width - 24;
+      const end = width - 10;
 
-      // One tick per second along the foot, like the time marks on a paper strip.
+      // One tick per second along the foot, to show the passing of time.
       ctx.fillStyle = tick;
       for (let g = Math.ceil(left / 1000) * 1000; g <= now; g += 1000) {
         ctx.fillRect(Math.round(((g - left) / windowMs) * end), height - 8, 2, 8);

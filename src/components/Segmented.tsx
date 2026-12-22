@@ -9,7 +9,7 @@ interface Props<T extends string> {
   onChange(value: T): void;
 }
 
-/** Pick one of a few options. Real radios, so arrow keys work; the choice is inverted, chalk on black. */
+/** Pick one of a few options. Real radios, so arrow keys work; the choice is filled with ink. */
 export function Segmented<T extends string>({ legend, hideLegend, value, options, onChange }: Props<T>) {
   const name = useId();
   return (
@@ -23,8 +23,8 @@ export function Segmented<T extends string>({ legend, hideLegend, value, options
               key={o.value}
               lang={o.lang}
               title={o.title}
-              className={`flex min-h-11 cursor-pointer items-center rounded-full px-4 text-[15px] font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-select ${
-                selected ? 'bg-fg text-black' : 'bg-panel-2 text-label hover:bg-panel-3 hover:text-fg'
+              className={`flex min-h-11 cursor-pointer items-center rounded-[10px] px-4 text-[15px] font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-select ${
+                selected ? 'bg-fg text-bg' : 'bg-panel-2 text-label hover:bg-panel-3 hover:text-fg'
               }`}
             >
               <input type="radio" name={name} value={o.value} checked={selected} onChange={() => onChange(o.value)} className="sr-only" />

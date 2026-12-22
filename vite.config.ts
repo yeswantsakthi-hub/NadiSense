@@ -22,8 +22,8 @@ export default defineConfig({
         scope: '/',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#000000',
-        theme_color: '#000000',
+        background_color: '#ecdcb2',
+        theme_color: '#ecdcb2',
         categories: ['health', 'medical'],
         icons: [
           { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
